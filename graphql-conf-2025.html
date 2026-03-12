@@ -1,0 +1,2666 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GraphQL Conf 2025 — ピックアップトーク視聴ガイド</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0c0c0f;
+  --surface: #15151a;
+  --surface2: #1c1c24;
+  --border: #2a2a36;
+  --text: #e0dfe6;
+  --text-dim: #8b8a96;
+  --accent: #e6356f;
+  --accent2: #6e40e0;
+  --accent3: #2ec4a2;
+  --graphql: #e535ab;
+  --star: #f5c542;
+  --mono: 'JetBrains Mono', monospace;
+  --sans: 'IBM Plex Sans JP', 'IBM Plex Sans', sans-serif;
+  --serif: 'Instrument Serif', serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-weight: 400;
+  line-height: 1.75;
+  font-size: 15px;
+}
+
+/* Header */
+.hero {
+  padding: 80px 40px 60px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% 20%, rgba(230,53,111,.12) 0%, transparent 70%),
+              radial-gradient(ellipse 60% 50% at 80% 80%, rgba(110,64,224,.08) 0%, transparent 60%);
+  pointer-events: none;
+}
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -0.02em;
+  color: #fff;
+  position: relative;
+}
+.hero h1 span {
+  color: var(--graphql);
+}
+.hero .subtitle {
+  margin-top: 16px;
+  color: var(--text-dim);
+  font-size: 14px;
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  position: relative;
+}
+.hero .meta-line {
+  margin-top: 24px;
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  position: relative;
+}
+.hero .meta-line .tag {
+  font-family: var(--mono);
+  font-size: 12px;
+  padding: 5px 14px;
+  border-radius: 99px;
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  background: var(--surface);
+}
+
+/* Layout */
+.layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  min-height: 100vh;
+}
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { display: none; }
+}
+
+/* Sidebar */
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  border-right: 1px solid var(--border);
+  padding: 24px 0;
+  background: var(--surface);
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+.sidebar .nav-section {
+  padding: 12px 20px 6px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+.nav-item {
+  display: block;
+  padding: 8px 20px 8px 24px;
+  text-decoration: none;
+  color: var(--text-dim);
+  font-size: 13px;
+  font-weight: 400;
+  border-left: 2px solid transparent;
+  transition: all 0.15s;
+  line-height: 1.4;
+}
+.nav-item:hover {
+  color: var(--text);
+  background: rgba(255,255,255,.03);
+  border-left-color: var(--accent);
+}
+.nav-item.active {
+  color: #fff;
+  border-left-color: var(--graphql);
+  background: rgba(230,53,171,.06);
+}
+.nav-item::before {
+  content: attr(data-num);
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text-dim);
+  margin-right: 8px;
+  opacity: 0.6;
+}
+
+/* Main */
+.main {
+  padding: 40px clamp(24px, 4vw, 60px);
+  max-width: 880px;
+}
+
+/* Guide section */
+.guide {
+  margin-bottom: 60px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid var(--border);
+}
+.guide h2 {
+  font-family: var(--serif);
+  font-size: 1.6rem;
+  font-weight: 400;
+  font-style: italic;
+  color: #fff;
+  margin: 32px 0 16px;
+}
+.guide h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent3);
+  margin: 24px 0 8px;
+  letter-spacing: 0.02em;
+}
+.guide table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  font-size: 13px;
+}
+.guide th {
+  text-align: left;
+  padding: 8px 12px;
+  background: var(--surface2);
+  color: var(--text-dim);
+  font-weight: 500;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-bottom: 1px solid var(--border);
+}
+.guide td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+.guide td code {
+  font-family: var(--mono);
+  font-size: 12px;
+  background: var(--surface2);
+  padding: 2px 6px;
+  border-radius: 3px;
+  color: var(--accent3);
+}
+.guide ol, .guide ul {
+  padding-left: 20px;
+  margin: 8px 0;
+}
+.guide li {
+  margin: 4px 0;
+  font-size: 14px;
+}
+.guide li strong {
+  color: #fff;
+}
+.guide p {
+  font-size: 14px;
+  color: var(--text-dim);
+  margin: 8px 0;
+}
+.guide hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 32px 0;
+}
+
+/* Talk detail sections */
+.talk-detail {
+  margin-bottom: 48px;
+  padding: 32px;
+  background: var(--surface);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  scroll-margin-top: 20px;
+  transition: border-color 0.3s;
+}
+.talk-detail:target {
+  border-color: var(--graphql);
+}
+.talk-detail h1 {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  font-weight: 400;
+  font-style: italic;
+  color: #fff;
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+.talk-detail h2 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--accent2);
+  margin: 28px 0 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(110,64,224,.15);
+  letter-spacing: 0.01em;
+}
+.talk-detail h2:first-of-type {
+  border-top: none;
+  padding-top: 0;
+}
+.talk-detail h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent3);
+  margin: 20px 0 8px;
+}
+.talk-detail p {
+  margin: 8px 0;
+  font-size: 14px;
+  line-height: 1.8;
+}
+.talk-detail ul, .talk-detail ol {
+  padding-left: 20px;
+  margin: 8px 0;
+}
+.talk-detail li {
+  margin: 5px 0;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.talk-detail table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 0 20px;
+  font-size: 13px;
+}
+.talk-detail th {
+  text-align: left;
+  padding: 7px 12px;
+  background: var(--surface2);
+  color: var(--text-dim);
+  font-weight: 500;
+  font-size: 12px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+  width: 120px;
+}
+.talk-detail td {
+  padding: 7px 12px;
+  border-bottom: 1px solid var(--border);
+}
+.talk-detail a {
+  color: var(--graphql);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(230,53,171,.3);
+  transition: border-color 0.15s;
+}
+.talk-detail a:hover {
+  border-bottom-color: var(--graphql);
+}
+.talk-detail strong {
+  color: #fff;
+  font-weight: 600;
+}
+.talk-detail code {
+  font-family: var(--mono);
+  font-size: 12px;
+  background: var(--surface2);
+  padding: 2px 6px;
+  border-radius: 3px;
+  color: var(--accent3);
+}
+.talk-detail hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 20px 0;
+}
+.talk-detail blockquote {
+  border-left: 3px solid var(--accent2);
+  padding: 8px 16px;
+  margin: 12px 0;
+  background: rgba(110,64,224,.06);
+  border-radius: 0 6px 6px 0;
+  color: var(--text-dim);
+  font-style: italic;
+}
+
+/* Back to top */
+.back-top {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--graphql);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.3s, transform 0.3s;
+  z-index: 100;
+  box-shadow: 0 4px 20px rgba(230,53,171,.35);
+}
+.back-top.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.back-top:hover {
+  background: #d12862;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--text-dim);
+  font-size: 12px;
+  border-top: 1px solid var(--border);
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <h1><span>GraphQL</span> Conf 2025</h1>
+  <div class="subtitle">ピックアップトーク視聴ガイド — 21 Sessions Curated</div>
+  <div class="meta-line">
+    <span class="tag">Amsterdam 2025.09.08-10</span>
+    <span class="tag">10 Years of GraphQL</span>
+    <span class="tag">@GraphQLFoundation</span>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="sidebar">
+    <div class="nav-section">視聴ガイド</div>
+    <a href="#guide" class="nav-item" data-num="📋" style="font-weight:500;color:var(--text)">README / 視聴順</a>
+    <div class="nav-section">トーク詳細</div>
+    <a href="#01-how-to-use-fragments" class="nav-item" data-num="01">How To Use Fragments</a>
+<a href="#02-strict-error-handling" class="nav-item" data-num="02">Strict Error Handling</a>
+<a href="#03-proven-schema-designs" class="nav-item" data-num="03">Proven Schema Designs</a>
+<a href="#04-death-taxes-deprecation" class="nav-item" data-num="04">Death Taxes Deprecation</a>
+<a href="#05-llms-graphql-mcp" class="nav-item" data-num="05">Llms Graphql Mcp</a>
+<a href="#06-from-private-to-public" class="nav-item" data-num="06">From Private To Public</a>
+<a href="#07-from-docs-to-conversation" class="nav-item" data-num="07">From Docs To Conversation</a>
+<a href="#08-rebuilding-buffer-public-api" class="nav-item" data-num="08">Rebuilding Buffer Public Api</a>
+<a href="#09-panel-apis-for-ais" class="nav-item" data-num="09">Panel Apis For Ais</a>
+<a href="#10-automating-deprecation-lifecycle" class="nav-item" data-num="10">Automating Deprecation Lifecycle</a>
+<a href="#11-schema-design-patterns-rest" class="nav-item" data-num="11">Schema Design Patterns Rest</a>
+<a href="#12-grats-implementation-first" class="nav-item" data-num="12">Grats Implementation First</a>
+<a href="#13-composing-ui-with-graphql" class="nav-item" data-num="13">Composing Ui With Graphql</a>
+<a href="#14-async-defer-even-more" class="nav-item" data-num="14">Async Defer Even More</a>
+<a href="#15-workshop-apollo-router-mcp" class="nav-item" data-num="15">Workshop Apollo Router Mcp</a>
+<a href="#16-performant-graphql-at-scale" class="nav-item" data-num="16">Performant Graphql At Scale</a>
+<a href="#17-imagining-graphql-2" class="nav-item" data-num="17">Imagining Graphql 2</a>
+<a href="#18-graphql-at-meta" class="nav-item" data-num="18">Graphql At Meta</a>
+<a href="#19-netflix-performance-issues" class="nav-item" data-num="19">Netflix Performance Issues</a>
+<a href="#20-avoiding-monolith-trap-airbnb" class="nav-item" data-num="20">Avoiding Monolith Trap Airbnb</a>
+<a href="#21-big-ideas-in-relay" class="nav-item" data-num="21">Big Ideas In Relay</a>
+  </nav>
+
+  <main class="main">
+    <div id="guide" class="guide">
+      <h1 id="graphql-conf-2025">GraphQL Conf 2025 — ピックアップトーク視聴ガイド</h1>
+<p>選定条件：普段のGraphQL開発に関係 / Federation不要 / Spec不要 / 公開API・MCP関連を追加</p>
+<p>動画は <code>@GraphQLFoundation</code> YouTube チャンネルで公開されている。</p>
+<hr />
+<h2 id="_1">ファイル一覧と優先度</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>ファイル</th>
+<th>トーク名</th>
+<th>優先度</th>
+<th>時間</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td><code>01-how-to-use-fragments.md</code></td>
+<td>How To Use Fragments</td>
+<td>★★★</td>
+<td>30min</td>
+</tr>
+<tr>
+<td>02</td>
+<td><code>02-strict-error-handling.md</code></td>
+<td>Safely Roll Out Strict Error Handling</td>
+<td>★★★</td>
+<td>30min</td>
+</tr>
+<tr>
+<td>03</td>
+<td><code>03-proven-schema-designs.md</code></td>
+<td>Proven Schema Designs and Best-practices</td>
+<td>★★★</td>
+<td>30min</td>
+</tr>
+<tr>
+<td>04</td>
+<td><code>04-death-taxes-deprecation.md</code></td>
+<td>Death, Taxes, and Deprecation</td>
+<td>★★★</td>
+<td>30min</td>
+</tr>
+<tr>
+<td>05</td>
+<td><code>05-llms-graphql-mcp.md</code></td>
+<td>LLMs + GraphQL + MCP</td>
+<td>★★★</td>
+<td>30min</td>
+</tr>
+<tr>
+<td>06</td>
+<td><code>06-from-private-to-public.md</code></td>
+<td>From Private To Public</td>
+<td>★★☆</td>
+<td>30min</td>
+</tr>
+<tr>
+<td>07</td>
+<td><code>07-from-docs-to-conversation.md</code></td>
+<td>From Docs To Conversation &amp; Action</td>
+<td>★★☆</td>
+<td>30min</td>
+</tr>
+<tr>
+<td>08</td>
+<td><code>08-rebuilding-buffer-public-api.md</code></td>
+<td>Rebuilding Buffer's Public API</td>
+<td>★★☆</td>
+<td>30min</td>
+</tr>
+<tr>
+<td>09</td>
+<td><code>09-panel-apis-for-ais.md</code></td>
+<td>Panel: APIs for AIs</td>
+<td>★★☆</td>
+<td>30min</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>10-automating-deprecation-lifecycle.md</code></td>
+<td>Automating Deprecation Lifecycle</td>
+<td>★★☆</td>
+<td>10min</td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>11-schema-design-patterns-rest.md</code></td>
+<td>Schema Design Patterns: REST APIs</td>
+<td>★★☆</td>
+<td>30min</td>
+</tr>
+<tr>
+<td>12</td>
+<td><code>12-grats-implementation-first.md</code></td>
+<td>Grats: Implementation-First GraphQL</td>
+<td>★☆☆</td>
+<td>30min</td>
+</tr>
+<tr>
+<td>13</td>
+<td><code>13-composing-ui-with-graphql.md</code></td>
+<td>Composing Your UI With GraphQL</td>
+<td>★☆☆</td>
+<td>30min</td>
+</tr>
+<tr>
+<td>14</td>
+<td><code>14-async-defer-even-more.md</code></td>
+<td>@async: Defer Even More!</td>
+<td>★☆☆</td>
+<td>30min</td>
+</tr>
+<tr>
+<td>15</td>
+<td><code>15-workshop-apollo-router-mcp.md</code></td>
+<td>Workshop: Apollo Router &amp; MCP</td>
+<td>★☆☆</td>
+<td>90min</td>
+</tr>
+<tr>
+<td>16</td>
+<td><code>16-performant-graphql-at-scale.md</code></td>
+<td>Performant GraphQL at Scale（Atlassian）</td>
+<td>—</td>
+<td>30min</td>
+</tr>
+<tr>
+<td>17</td>
+<td><code>17-imagining-graphql-2.md</code></td>
+<td>Imagining GraphQL 2.0</td>
+<td>—</td>
+<td>30min</td>
+</tr>
+<tr>
+<td>18</td>
+<td><code>18-graphql-at-meta.md</code></td>
+<td>GraphQL at Meta（Keynote）</td>
+<td>—</td>
+<td>15-20min</td>
+</tr>
+<tr>
+<td>19</td>
+<td><code>19-netflix-performance-issues.md</code></td>
+<td>GraphQL Performance Issues at Netflix Scale</td>
+<td>—</td>
+<td>30min</td>
+</tr>
+<tr>
+<td>20</td>
+<td><code>20-avoiding-monolith-trap-airbnb.md</code></td>
+<td>Avoiding the Monolith Trap（Airbnb）</td>
+<td>—</td>
+<td>30min</td>
+</tr>
+<tr>
+<td>21</td>
+<td><code>21-big-ideas-in-relay.md</code></td>
+<td>The Big Ideas in Relay</td>
+<td>—</td>
+<td>30min</td>
+</tr>
+</tbody>
+</table>
+<p>※ #08（Rebuilding Buffer's Public API）は既存リストに含まれているため重複作成なし</p>
+<hr />
+<h2 id="_2">おすすめ視聴順</h2>
+<h3 id="phase-1-25-graphql">Phase 1: コア（2.5時間）— 日常のGraphQL開発に直結</h3>
+<ol>
+<li><strong>How To Use Fragments</strong> → Fragment設計の土台</li>
+<li><strong>Proven Schema Designs</strong> → スキーマ設計のベストプラクティス</li>
+<li><strong>Safely Roll Out Strict Error Handling</strong> → エラー設計の実践</li>
+<li><strong>Death, Taxes, and Deprecation</strong> → Deprecation運用</li>
+<li><strong>LLMs + GraphQL + MCP</strong> → AI/MCP方向性の把握</li>
+</ol>
+<h3 id="phase-2-api15-api">Phase 2: パブリックAPI（1.5時間）— 公開APIを検討する際</h3>
+<ol>
+<li><strong>From Private To Public</strong> → 内部→外部APIの進化プロセス</li>
+<li><strong>Rebuilding Buffer's Public API</strong> → 実サービスでの事例</li>
+<li><strong>Automating Deprecation Lifecycle</strong> → 10分で見られるdeprecation自動化</li>
+</ol>
+<h3 id="phase-3-aimcp1-mcp">Phase 3: AI/MCP深掘り（1時間）— MCP対応を具体的に検討する際</h3>
+<ol>
+<li><strong>Panel: APIs for AIs</strong> → 業界全体の方向性</li>
+<li><strong>Schema Design Patterns: REST APIs</strong> → REST→GraphQL→MCP</li>
+</ol>
+<h3 id="phase-4-2">Phase 4: 補足（2時間）— 時間があれば</h3>
+<ol>
+<li><strong>From Docs To Conversation &amp; Action</strong> → AIドキュメンテーション</li>
+<li><strong>Grats</strong> → 実装ファーストの設計思想</li>
+<li><strong>Composing Your UI With GraphQL</strong> → Fragment実践事例</li>
+<li><strong>@async</strong> → 将来のデータフェッチ最適化</li>
+<li><strong>Workshop: Apollo Router &amp; MCP</strong> → MCP実践（録画確認要）</li>
+</ol>
+<h3 id="phase-5-25">Phase 5: 大規模運用・言語の未来（2.5時間）— 追加リクエスト分</h3>
+<ol>
+<li><strong>GraphQL at Meta</strong> → 最大の成功事例の最新状況（短いので先に見てもよい）</li>
+<li><strong>The Big Ideas in Relay</strong> → クライアント設計思想の深掘り</li>
+<li><strong>Performant GraphQL at Scale</strong> → Atlassian での最適化</li>
+<li><strong>GraphQL Performance Issues at Netflix Scale</strong> → Netflix のボトルネック事例</li>
+<li><strong>Avoiding the Monolith Trap</strong> → Airbnb のマルチテナント設計</li>
+<li><strong>Imagining GraphQL 2.0</strong> → 言語の将来方向（Spec不要だが思考実験として面白い）</li>
+</ol>
+<hr />
+<h2 id="_3">テーマ別クロスリファレンス</h2>
+<h3 id="_4">スキーマ設計</h3>
+<p>03 → 02 → 04 → 10 → 06</p>
+<h3 id="fragment">Fragment / クライアント設計</h3>
+<p>01 → 13 → 14</p>
+<h3 id="api">パブリックAPI</h3>
+<p>06 → 08 → 07 → 04 → 10</p>
+<h3 id="ai-mcp">AI / MCP</h3>
+<p>05 → 09 → 11 → 15 → 07</p>
+<h3 id="_5">パフォーマンス・大規模運用</h3>
+<p>16 → 19 → 20</p>
+<h3 id="relay">クライアント設計 / Relay</h3>
+<p>01 → 21 → 13 → 14</p>
+<h3 id="_6">言語の未来</h3>
+<p>17 → 18</p>
+    </div>
+
+    <section id="01-how-to-use-fragments" class="talk-detail">
+<h1 id="how-to-use-fragments-theyre-not-for-re-use">How To Use Fragments (They're Not for Re-use!)</h1>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>スピーカー</strong></td>
+<td>Janette Cheng — Software Engineer, Meta</td>
+</tr>
+<tr>
+<td><strong>カテゴリ</strong></td>
+<td>Scaling / Frontend</td>
+</tr>
+<tr>
+<td><strong>Day / 会場</strong></td>
+<td>Day 1 / Grote Zaal (2nd Floor)</td>
+</tr>
+<tr>
+<td><strong>時間</strong></td>
+<td>約30分</td>
+</tr>
+<tr>
+<td><strong>優先度</strong></td>
+<td>★★★</td>
+</tr>
+<tr>
+<td><strong>スライド</strong></td>
+<td><a href="https://static.sched.com/hosted_files/graphqlconf2025/44/how-to-use-fragments.pdf">PDF</a></td>
+</tr>
+<tr>
+<td><strong>動画</strong></td>
+<td>GraphQL Foundation YouTube（<code>@GraphQLFoundation</code>）で公開予定/公開済み</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_1">トークの概要</h2>
+<p>GraphQL仕様上、Fragmentsは「共通するフィールド選択の再利用」を可能にする仕組みとして定義されている。しかしMetaの実践では、Fragmentsの本質的な役割は<strong>UIコンポーネントのデータ依存関係をモジュラーに定義すること</strong>であり、「再利用（reuse）」を目的に使うのはアンチパターンだとされている。</p>
+<p>このトークでは、Metaが長年培ってきたFragment活用のベストプラクティスを、以下の3部構成で解説している。</p>
+<hr />
+<h2 id="_2">アジェンダ（スライドより）</h2>
+<h3 id="1-fragment">1. Fragmentとは何か（仕様上の定義）</h3>
+<ul>
+<li>仕様では「共通するフィールド選択の再利用」と説明されている</li>
+<li>しかしMetaのベストプラクティスでは、Fragmentは「各関数/コンポーネントのデータ需要をモジュラーに定義する仕組み」と位置づけている</li>
+<li>これにより、over-fetchingとunder-fetchingの両方を削減できる</li>
+</ul>
+<h3 id="2-fragment">2. なぜFragmentの「再利用」が悪いのか</h3>
+<ul>
+<li>2つの異なるコンポーネント/関数が同じFragmentに依存すると、一方の変更が他方に意図せず影響する</li>
+<li>Fragment = コンポーネントの1:1対応が崩れると、未使用フィールドの検出が困難になる</li>
+<li><strong>1ファイル内でのみ使用されるFragmentは、未使用フィールドの検出が高速かつ確実になる</strong>ため、Lintingの基盤にもなる</li>
+</ul>
+<h3 id="3-fragment1-2-3">3. Fragmentの正しい使い方（1, 2, 3の手順）</h3>
+<ul>
+<li><strong>Fragment Model</strong>: GraphQL Fragmentに基づいて生成されるデータモデル。Fragmentに含まれるフィールドのみアクセス可能</li>
+<li><strong>Type Model</strong>: GraphQLスキーマの型に基づいて生成されるデータモデル。型に定義された全フィールドにアクセス可能</li>
+<li>Fragment Modelを使うことで、コンポーネントが実際に必要とするデータのみが型として公開される</li>
+</ul>
+<hr />
+<h2 id="_3">実務への関連性</h2>
+<h3 id="graphql-ruby">graphql-ruby / サーバーサイドとの関係</h3>
+<ul>
+<li>Fragment colocationが進むと、クライアントが送ってくるクエリの構造がFragment単位で分割される</li>
+<li>Persisted Queriesとの組み合わせでは、クライアントごとに異なるFragment構成のクエリが登録されることになる</li>
+<li>サーバーサイドのフィールド使用状況分析（deprecation判断）は、Fragment単位の利用追跡と連携するとより正確になる</li>
+</ul>
+<h3 id="apollo-client-web">Apollo Client (Web) との関係</h3>
+<ul>
+<li>Apollo Client 4.0でfragment data maskingが導入されており、このトークのアプローチと直接対応する</li>
+<li>Apollo ClientのuseFragmentフックによるfragment colocationは、まさにこのトークが推奨するパターンの実装</li>
+</ul>
+<h3 id="_4">マルチクライアント構成との関係</h3>
+<ul>
+<li>Web/iOS/Androidそれぞれが独自のFragment構成を持つことは、マルチクライアントAPI設計において自然な帰結</li>
+<li>サーバーサイドはFragmentを意識せず型とフィールドを公開し、クライアントがFragmentで必要なデータを宣言する分離</li>
+</ul>
+<hr />
+<h2 id="_5">関連する他のトーク</h2>
+<ul>
+<li><strong>Composing Your UI With GraphQL</strong> — Gabriel Cura-Castro（StubHub）：FragmentとFederationを組み合わせたUIスケーリング</li>
+<li><strong>The Big Ideas in Relay</strong> — Jordan Eldredge（Meta）：RelayのFragment設計思想の深掘り</li>
+<li><strong>@async: Defer Even More!</strong> — Matt Mahoney（Meta）：Fragment colocationが前提の新ディレクティブ</li>
+<li><strong>Safely Roll Out Strict Error Handling</strong> — Itamar Kestenbaum：Fragmentレベルでのエラーハンドリング</li>
+</ul>
+<hr />
+<h2 id="_6">所感・記事との接点</h2>
+<p>Persisted Queries記事でのクライアント別クエリ管理の議論と直接つながる。Fragmentがコンポーネント:クエリの1:1対応を保つのであれば、PQのマニフェスト管理もクライアント単位で自然に分離できるという構造になる。また、GraphQL適性分析で「UIステート管理の複雑性」を評価軸に入れた点とも呼応する。複雑なUIほどFragment colocationの恩恵が大きい。</p>
+</section>
+<section id="02-strict-error-handling" class="talk-detail">
+<h1 id="safely-roll-out-strict-error-handling-in-your-graphql-codebase">Safely Roll Out Strict Error Handling in Your GraphQL Codebase</h1>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>スピーカー</strong></td>
+<td>Itamar Kestenbaum</td>
+</tr>
+<tr>
+<td><strong>カテゴリ</strong></td>
+<td>Scaling</td>
+</tr>
+<tr>
+<td><strong>Day / 会場</strong></td>
+<td>Day 2 / IJzaal (5th Floor)</td>
+</tr>
+<tr>
+<td><strong>時間</strong></td>
+<td>約30分</td>
+</tr>
+<tr>
+<td><strong>優先度</strong></td>
+<td>★★★</td>
+</tr>
+<tr>
+<td><strong>動画</strong></td>
+<td>GraphQL Foundation YouTube（<code>@GraphQLFoundation</code>）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_1">トークの概要</h2>
+<p>GraphQLの既存コードベースに、より厳密なエラーハンドリングを<strong>段階的に・安全に</strong>導入する手法を解説するセッション。GraphQLの長年の課題である「nullがエラーなのか意図的な空値なのか区別できない」問題に対して、実運用環境で段階的にstrict error handlingを適用していくための具体的戦略を紹介している。</p>
+<hr />
+<h2 id="_2">背景にある問題</h2>
+<p>GraphQLレスポンスで<code>null</code>が返される場合、以下の可能性がある：</p>
+<ul>
+<li>フィールドが意図的にnull（例：<code>middleName</code>が未登録）</li>
+<li>リゾルバエラーが発生した</li>
+<li>権限不足でデータが返せなかった</li>
+<li>下流サービスが障害中</li>
+</ul>
+<p>クライアントはレスポンスの<code>errors</code>配列とデータの<code>null</code>を突き合わせて判断する必要があるが、この仕組みは壊れやすく、特に大規模コードベースではバグの温床になる。</p>
+<hr />
+<h2 id="_3">アプローチ</h2>
+<h3 id="_4">段階的ロールアウト</h3>
+<ul>
+<li>既存の全クエリを一括で厳密モードに切り替えるのはリスクが高い</li>
+<li>新規クエリや新規フィールドから段階的に適用し、既存コードは徐々に移行する</li>
+<li>フィーチャーフラグやクライアントバージョンと組み合わせたロールアウト戦略</li>
+</ul>
+<h3 id="_5">エラーをスキーマの型として表現</h3>
+<ul>
+<li>Result type パターン（<code>union UserResult = User | UserNotFoundError | PermissionError</code>）</li>
+<li>エラーがスキーマ上で明示的に表現されるため、クライアントの型安全なハンドリングが可能</li>
+<li>Proven Schema Designs（Jeff Dolleのトーク）と方向性が一致</li>
+</ul>
+<h3 id="relay">Relayとの組み合わせ</h3>
+<ul>
+<li>RelayのThrow on Field Error機能を活用して、フィールドレベルのエラーをコンポーネントレベルのエラーバウンダリにマッピング</li>
+<li>Fragment単位でのエラーハンドリングが可能になる</li>
+</ul>
+<hr />
+<h2 id="_6">実務への関連性</h2>
+<h3 id="graphql-ruby">graphql-rubyでの適用</h3>
+<ul>
+<li>graphql-rubyの<code>rescue_from</code>やカスタムエラーハンドリングの設計に直接関係する</li>
+<li><code>errors</code>配列で返すエラーと、Result type unionで型として表現するエラーの使い分け判断</li>
+<li>既存APIに対する段階的な移行戦略は、レガシーなスキーマを持つプロジェクトに特に有用</li>
+</ul>
+<h3 id="_7">スキーマ設計への影響</h3>
+<ul>
+<li>フィールドのnullability設計（non-null vs nullable）の判断基準が変わる</li>
+<li>「下流が落ちたらnullを返す」か「エラーを伝播させる」かのポリシー決定</li>
+<li>新しい@oneOfディレクティブと組み合わせたResult typeの設計</li>
+</ul>
+<h3 id="_8">クライアントサイド</h3>
+<ul>
+<li>Apollo Client/Relayでのエラーハンドリング戦略とサーバーサイドの設計が対になる</li>
+<li>Fragment単位のエラーバウンダリは、前述のFragment colocationと補完的</li>
+</ul>
+<hr />
+<h2 id="_9">関連する他のトーク</h2>
+<ul>
+<li><strong>Proven Schema Designs and Best-practices</strong> — Jeff Dolle：エラーを型としてモデリングするアプローチ</li>
+<li><strong>How To Use Fragments</strong> — Janette Cheng：Fragment単位のデータ依存性記述（エラーハンドリングの単位にもなる）</li>
+<li><strong>Fixing GraphQL's Biggest Mistake in 512 Bytes</strong> — Benjie Gillam：nullability問題の仕様レベルでの解決提案</li>
+</ul>
+<hr />
+<h2 id="_10">所感・記事との接点</h2>
+<p>graphql-rubyでのエラー設計は、多くのプロジェクトで<code>errors</code>配列に頼る従来型と、Result type unionを導入する新しいパターンが混在している。このトークの段階的ロールアウト戦略は、既存プロジェクトの移行計画を考える上で非常に実践的。APIデザイン記事のネタとしても、「エラーをどの層でどう表現するか」は良いテーマ。</p>
+</section>
+<section id="03-proven-schema-designs" class="talk-detail">
+<h1 id="proven-schema-designs-and-best-practices">Proven Schema Designs and Best-practices</h1>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>スピーカー</strong></td>
+<td>Jeff Dolle — Software Engineer, The Guild</td>
+</tr>
+<tr>
+<td><strong>カテゴリ</strong></td>
+<td>Schema Evolution</td>
+</tr>
+<tr>
+<td><strong>Day / 会場</strong></td>
+<td>Day 2 / IJzaal (5th Floor)</td>
+</tr>
+<tr>
+<td><strong>時間</strong></td>
+<td>約30分</td>
+</tr>
+<tr>
+<td><strong>優先度</strong></td>
+<td>★★★</td>
+</tr>
+<tr>
+<td><strong>スライド</strong></td>
+<td><a href="https://static.sched.com/hosted_files/graphqlconf2025/02/slides-proven-schema-designs-best-practices.pdf">PDF</a></td>
+</tr>
+<tr>
+<td><strong>記事版</strong></td>
+<td><a href="https://the-guild.dev/graphql/hive/blog/schema-design-best-practices-part-1">Part 1</a> / <a href="https://the-guild.dev/graphql/hive/blog/schema-design-best-practices-part-2">Part 2</a></td>
+</tr>
+<tr>
+<td><strong>動画</strong></td>
+<td>GraphQL Foundation YouTube（<code>@GraphQLFoundation</code>）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_1">トークの概要</h2>
+<p>The Guildのエンジニアが、月間10億リクエスト以上を処理する本番環境で培ったGraphQLスキーマ設計のベストプラクティスを共有するセッション。設計哲学、前方互換性のための設計、エラーの型表現、曖昧な型名の回避方法を解説し、最後にユーザーストーリーから完全なGraphQLスキーマを構築する実演を行う。</p>
+<hr />
+<h2 id="_2">主要トピック</h2>
+<h3 id="1">1. 設計哲学</h3>
+<ul>
+<li><strong>スキーマは庭のように手入れするもの</strong>: 完璧を目指すのではなく、要件の変化に合わせて有機的に成長させる</li>
+<li><strong>変更しやすいスキーマを目指す</strong>: 将来の変更コストを最小化する設計判断を優先する</li>
+<li><strong>セキュリティを考慮したスキーマ</strong>: 機密情報の漏洩防止だけでなく、DoS攻撃への耐性も設計段階で考慮する</li>
+</ul>
+<h3 id="2">2. 前方互換性のための設計</h3>
+<ul>
+<li>フィールド追加は後方互換だが、フィールドの意味変更やnullability変更は破壊的変更になりうる</li>
+<li>ページネーションの設計（Relay Cursor Connectionなど）を最初から入れておくことで、後からのレスポンスサイズ制限が容易になる</li>
+<li>Input typeの設計では@oneOfの活用でunion的な入力を実現</li>
+</ul>
+<h3 id="3">3. エラーの型表現</h3>
+<ul>
+<li>期待されるエラー（ビジネスロジック上のエラー）はスキーマ上でunion typeとして表現する</li>
+<li>例: <code>union CreateUserResult = User | EmailAlreadyExistsError | ValidationError</code></li>
+<li><code>errors</code>配列は予期しないエラー（サーバー内部エラー等）に限定する</li>
+<li>この分離により、クライアントが型安全にエラーハンドリングできる</li>
+</ul>
+<h3 id="4">4. 曖昧な型名の回避</h3>
+<ul>
+<li><code>Data</code>、<code>Info</code>、<code>Item</code>のような汎用的すぎる名前を避ける</li>
+<li>ドメインの言語（Ubiquitous Language）に基づいた命名</li>
+<li>型名がスキーマ全体でユニークであることの重要性（特にパブリックAPI）</li>
+</ul>
+<h3 id="5">5. セキュリティ考慮</h3>
+<ul>
+<li>GraphQL Armorなどのツールによるリクエストサイズ・深さの制限</li>
+<li>ページネーションによるレスポンスサイズの制御</li>
+<li>レート制限の設計</li>
+</ul>
+<h3 id="6">6. ライブ実演：ユーザーストーリーからスキーマを構築</h3>
+<ul>
+<li>実際のプロダクト要件からGraphQLスキーマを設計するプロセスのデモ</li>
+<li>設計判断のトレードオフをリアルタイムで議論</li>
+</ul>
+<hr />
+<h2 id="_3">実務への関連性</h2>
+<h3 id="graphql-ruby">graphql-rubyでの適用</h3>
+<ul>
+<li>graphql-rubyのunion type / interface定義でResult typeパターンを直接実装可能</li>
+<li><code>field :create_user, resolver: Mutations::CreateUser</code> のようなMutation設計で、戻り値をResult unionにする設計判断</li>
+<li>ページネーションは<code>graphql-ruby</code>のbuilt-in connection typeで対応可能だが、設計初期から入れるかの判断基準</li>
+</ul>
+<h3 id="api">APIデザイン記事との関連</h3>
+<ul>
+<li>GraphQL適性分析記事で扱った「APIデザインパターン」のトピックと直接対応</li>
+<li>特にエラー表現のアプローチは、REST vs GraphQLの設計上の違いを論じる際の好材料</li>
+<li>「Shopify Storefront vs Admin APIのスキーマ分離」というRBAC方針と、このトークの型名設計のベストプラクティスは補完的</li>
+</ul>
+<h3 id="api_1">パブリックAPI設計</h3>
+<ul>
+<li>外部公開を前提としたスキーマ設計は、社内APIよりも命名やnullability設計に厳密さが求められる</li>
+<li>deprecation運用（Spalding氏のトーク）との連携：前方互換設計がdeprecation負荷を下げる</li>
+</ul>
+<hr />
+<h2 id="_4">関連する他のトーク</h2>
+<ul>
+<li><strong>Safely Roll Out Strict Error Handling</strong> — Itamar Kestenbaum：エラーハンドリングの段階的導入</li>
+<li><strong>Death, Taxes, and Deprecation</strong> — Stephen Spalding：フィールドの計画的削除</li>
+<li><strong>From Private To Public</strong> — Laurin Quast：パブリックAPI化でのスキーマ設計</li>
+<li><strong>Rebuilding Buffer's Public API</strong> — Amanda Marochko &amp; Joe Birch：パブリックAPI再構築の実例</li>
+</ul>
+<hr />
+<h2 id="_5">所感・記事との接点</h2>
+<p>このトークの内容は、Zenn記事でスキーマ設計パターンの解説を書く際の構成の参考になる。特に「エラーの型表現」と「前方互換設計」の2つは、graphql-rubyの実装例と組み合わせて記事にできるテーマ。The Guildがブログ記事版（Part 1/Part 2）も公開しているので、動画と合わせて読むと内容が補完される。</p>
+</section>
+<section id="04-death-taxes-deprecation" class="talk-detail">
+<h1 id="death-taxes-and-deprecation">Death, Taxes, and Deprecation</h1>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>スピーカー</strong></td>
+<td>Stephen Spalding — Edge API team, Netflix / GraphQL TSC emeritus</td>
+</tr>
+<tr>
+<td><strong>カテゴリ</strong></td>
+<td>Schema Evolution</td>
+</tr>
+<tr>
+<td><strong>Day / 会場</strong></td>
+<td>Day 2 / Grote Zaal (2nd Floor)</td>
+</tr>
+<tr>
+<td><strong>時間</strong></td>
+<td>約30分</td>
+</tr>
+<tr>
+<td><strong>優先度</strong></td>
+<td>★★★</td>
+</tr>
+<tr>
+<td><strong>動画</strong></td>
+<td>GraphQL Foundation YouTube（<code>@GraphQLFoundation</code>）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_1">トークの概要</h2>
+<p>Netflixの大規模GraphQL運用における、フィールドのdeprecationと計画的削除の実践を解説するセッション。タイトルの「死と税金とdeprecation」は「避けられない3つのもの」というユーモアで、スキーマの長期運用において<strong>deprecationは必然であり、計画的に向き合うべきプロセス</strong>であることを強調している。</p>
+<hr />
+<h2 id="_2">スピーカーの背景</h2>
+<p>Stephen SpaldingはNetflixのEdge APIチームに所属し、GraphQL TSCの元メンバー。NetflixのAPIプラットフォームは、数百のマイクロサービスを単一のAPIに集約し、世界中の数億台のNetflixデバイスにサービスを提供している。過去のGraphQL Confではnullabilityに関する発表も行っており、スキーマ設計・進化の分野で継続的に発信している。</p>
+<hr />
+<h2 id="_3">主要トピック（推定）</h2>
+<h3 id="deprecation">Deprecation が難しい理由</h3>
+<ul>
+<li>フィールドを<code>@deprecated</code>で印をつけるのは簡単だが、<strong>実際に削除する</strong>のは別問題</li>
+<li>クライアントが当該フィールドをまだ使用しているかの把握が必要</li>
+<li>特にマルチクライアント環境（Web/iOS/Android + パートナーAPI）では、全クライアントの移行完了を確認するコストが高い</li>
+</ul>
+<h3 id="netflix">Netflixでのアプローチ</h3>
+<ul>
+<li>フィールド使用状況のトラッキング（どのクライアントがどのフィールドを使用しているか）</li>
+<li>Deprecation → Warning → Removal のライフサイクル管理</li>
+<li>自動化されたモニタリングとアラート</li>
+<li>チーム間のコミュニケーションプロセス</li>
+</ul>
+<h3 id="_4">スキーマレジストリとの連携</h3>
+<ul>
+<li>フィールド使用率の分析ツール（GraphQL Hive、Apollo Studio等）の活用</li>
+<li>CI/CDパイプラインでのdeprecated field使用検出</li>
+<li>使用ゼロになったフィールドの自動削除提案</li>
+</ul>
+<hr />
+<h2 id="_5">実務への関連性</h2>
+<h3 id="graphql-ruby">graphql-rubyでの適用</h3>
+<ul>
+<li><code>field :old_name, ..., deprecation_reason: "Use new_name instead"</code> の宣言は簡単だが、削除タイミングの判断が課題</li>
+<li>graphql-rubyのSchema Dumpと使用状況分析の組み合わせ</li>
+<li>Persisted Queriesとの関係：PQに含まれるdeprecatedフィールドの検出・クライアントへの通知</li>
+</ul>
+<h3 id="_6">マルチクライアント環境での課題</h3>
+<ul>
+<li>Web/iOS/Androidの各クライアントのリリースサイクルが異なる中でのdeprecation管理</li>
+<li>モバイルアプリは強制アップデートが難しいため、古いバージョンのクエリが長期間残る</li>
+<li>PQのマニフェスト管理で「どのクライアントバージョンがどのフィールドを使用しているか」を追跡する仕組み</li>
+</ul>
+<h3 id="api">パブリックAPIでの特別な考慮</h3>
+<ul>
+<li>サードパーティ開発者が利用するフィールドのdeprecationは、より長いリードタイムと明確なコミュニケーションが必要</li>
+<li>Breaking changeポリシーの策定</li>
+</ul>
+<hr />
+<h2 id="_7">関連する他のトーク</h2>
+<ul>
+<li><strong>Lightning Talk: Automating Our Deprecation Lifecycle</strong> — Rick Bijkerk：Hive Consoleでの自動化事例（このトークの実装面での補完）</li>
+<li><strong>Proven Schema Designs and Best-practices</strong> — Jeff Dolle：前方互換設計でdeprecation負荷を軽減</li>
+<li><strong>From Private To Public</strong> — Laurin Quast：パブリックAPI化でdeprecation管理がより重要に</li>
+</ul>
+<hr />
+<h2 id="_8">所感・記事との接点</h2>
+<p>PQ記事のアーキテクチャ（クライアントCIからサーバーにマニフェスト登録）と直接つながる。マニフェストに含まれるクエリを分析すれば、どのクライアントバージョンがどのフィールドを使っているかが自動的に追跡できる。これをdeprecation判断の入力にするパイプラインは、記事の発展テーマとして面白い。</p>
+</section>
+<section id="05-llms-graphql-mcp" class="talk-detail">
+<h1 id="llms-graphql-mcp-a-blueprint-for-scalable-ai-tooling">LLMs + GraphQL + MCP: A Blueprint for Scalable AI Tooling</h1>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>スピーカー</strong></td>
+<td>Erik Wrede — Strawberry-GraphQL Core Dev / Thore Koritzius — ML Engineer, Independent</td>
+</tr>
+<tr>
+<td><strong>カテゴリ</strong></td>
+<td>AI / LLMs</td>
+</tr>
+<tr>
+<td><strong>Day / 会場</strong></td>
+<td>Day 2 / IJzaal (5th Floor)</td>
+</tr>
+<tr>
+<td><strong>時間</strong></td>
+<td>約30分</td>
+</tr>
+<tr>
+<td><strong>優先度</strong></td>
+<td>★★★</td>
+</tr>
+<tr>
+<td><strong>スライド</strong></td>
+<td><a href="https://graphql.org/conf/2025/schedule/0edcd2dd0e8d11fb19db1974a0114df0/">PDF</a> ページからDL可能</td>
+</tr>
+<tr>
+<td><strong>動画</strong></td>
+<td>GraphQL Foundation YouTube（<code>@GraphQLFoundation</code>）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_1">トークの概要</h2>
+<p>Model Context Protocol (MCP) とGraphQLを組み合わせて、LLMが外部ツールとしてGraphQL APIを利用できるスケーラブルなアーキテクチャの設計図（Blueprint）を提示するセッション。MCPがAPI-AI間のインタラクションを標準化する仕組みと、GraphQLの型付きスキーマがそこにどうフィットするかを解説している。</p>
+<hr />
+<h2 id="_2">スピーカーの背景</h2>
+<ul>
+<li><strong>Erik Wrede</strong>: Strawberry-GraphQL（PythonのGraphQLフレームワーク）のCore Dev。フルスタックGraphQLソリューションの構築が専門。GraphQL AI Working Groupのメンバーでもある</li>
+<li><strong>Thore Koritzius</strong>: マルチモーダルLLMの構築・デプロイを専門とするMLエンジニア。RAGパイプラインの最適化やオンプレミスLLMインフラの経験を持つ。GraphQL/Rust愛好家</li>
+</ul>
+<hr />
+<h2 id="_3">主要トピック</h2>
+<h3 id="mcp">MCPとは何か</h3>
+<ul>
+<li>Model Context Protocol: LLMと外部ツール間のインタラクションを標準化するプロトコル</li>
+<li>LLMが「どのツールを使えるか」「どう呼び出すか」「結果をどう解釈するか」を統一的に扱える</li>
+<li>APIとAIシステムの間の壁を壊すことを目的としている</li>
+</ul>
+<h3 id="graphqlmcp">GraphQLとMCPの親和性</h3>
+<ul>
+<li>GraphQLの型付きスキーマ（Introspection）は、LLMがAPIの構造を理解するための情報をそのまま提供できる</li>
+<li>フィールドの説明文（description）がLLMのツール選択時のコンテキストになる</li>
+<li>型安全なクエリ構築は、LLMが生成するAPI呼び出しの正確性を高める</li>
+</ul>
+<h3 id="_4">アーキテクチャパターン</h3>
+<ul>
+<li>GraphQL APIをMCPサーバーとして公開する設計</li>
+<li>LLMエージェントがGraphQLスキーマを参照し、必要なクエリ/ミューテーションを動的に構成する</li>
+<li>スケーラブルなAIツーリングのための分離された責務</li>
+</ul>
+<h3 id="mcp_1">MCPの進化</h3>
+<ul>
+<li>プロトコル自体がまだ発展途上であり、GraphQLコミュニティからのフィードバックが重要</li>
+<li>GraphQL AI Working Groupでの議論が進行中</li>
+</ul>
+<hr />
+<h2 id="_5">実務への関連性</h2>
+<h3 id="graphql-apimcp">既存GraphQL APIのMCP対応</h3>
+<ul>
+<li>すでにGraphQL APIを持つサービスは、そのスキーマ情報をMCPサーバーとして公開するだけでAIエージェントからアクセス可能になる可能性がある</li>
+<li>スキーマのdescriptionフィールドが、LLMの理解のために今まで以上に重要になる</li>
+<li>「人間の開発者向けのスキーマ設計」と「AIエージェント向けのスキーマ設計」が共存する時代の設計考慮</li>
+</ul>
+<h3 id="graphql-ruby">graphql-rubyでの検討事項</h3>
+<ul>
+<li>graphql-rubyのスキーマ定義にdescriptionを丁寧に書くことの重要性が増す</li>
+<li>Introspectionクエリの公開範囲：パブリックAPIではIntrospectionを制限することが多いが、MCP向けには公開が必要</li>
+<li>Persisted Queriesとの緊張：PQはクエリを事前登録するが、LLMエージェントは動的にクエリを構成したい</li>
+</ul>
+<h3 id="api">パブリックAPI設計との交差</h3>
+<ul>
+<li>パブリックGraphQL APIをMCP対応させることは、サードパーティAIエージェントからの利用を可能にする</li>
+<li>APIの利用方法がGUIだけでなくAIエージェント経由にもなる未来のための設計</li>
+</ul>
+<hr />
+<h2 id="_6">関連する他のトーク</h2>
+<ul>
+<li><strong>Panel Discussion: APIs for AIs</strong> — 各社のMCP/AI×API方向性の議論</li>
+<li><strong>Schema Design Patterns: Leveraging Existing REST APIs</strong> — Michael Watson：REST→GraphQL→MCPのパイプライン</li>
+<li><strong>Workshop: Apollo Router &amp; MCP</strong> — Michael Watson：MCPサーバー構築の実践</li>
+<li><strong>From Docs To Conversation &amp; Action</strong> — monday.com：AIツールでAPIドキュメントを対話的にする事例</li>
+</ul>
+<hr />
+<h2 id="_7">所感・記事との接点</h2>
+<p>GraphQL適性分析で評価した日本のWebサービス群がMCP対応を検討する時代が来たとき、すでにGraphQL APIを持つサービスはMCPサーバー化のコストが低い。これは「なぜGraphQLを選ぶか」の新しい理由になりうる。PQ記事との関連では、PQ（事前登録クエリ）とMCP（動的クエリ生成）は本質的に対立するため、パブリックAPI層とプライベートAPI層の分離設計（Shopify Storefront vs Admin APIのような）がここでも効いてくる。</p>
+</section>
+<section id="06-from-private-to-public" class="talk-detail">
+<h1 id="from-private-to-public-evolving-a-graphql-api-for-the-outside-world">From Private To Public: Evolving a GraphQL API for the Outside World</h1>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>スピーカー</strong></td>
+<td>Laurin Quast — Developer, The Guild</td>
+</tr>
+<tr>
+<td><strong>カテゴリ</strong></td>
+<td>Schema Evolution</td>
+</tr>
+<tr>
+<td><strong>Day / 会場</strong></td>
+<td>Day 2 / Grote Zaal (2nd Floor)</td>
+</tr>
+<tr>
+<td><strong>時間</strong></td>
+<td>30分</td>
+</tr>
+<tr>
+<td><strong>優先度</strong></td>
+<td>★★☆</td>
+</tr>
+<tr>
+<td><strong>スライド</strong></td>
+<td><a href="https://graphql.org/conf/2025/schedule/11ee2487ca4b81120d1d7218b13f2003/">PDF</a> ページからDL可能</td>
+</tr>
+<tr>
+<td><strong>動画</strong></td>
+<td>GraphQL Foundation YouTube（<code>@GraphQLFoundation</code>）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_1">トークの概要</h2>
+<p>The Guildが自社プロダクトHive Consoleの内部向けGraphQL APIをパブリックAPIとして外部公開した過程を詳細に解説するセッション。内部消費向けに設計されたスキーマを外部開発者向けに進化させる際の、具体的な課題・設計判断・ツーリングを共有している。</p>
+<hr />
+<h2 id="_2">セッション詳細（公式アブストラクトより）</h2>
+<p>プライベートGraphQL APIをパブリックにすることは、予期しない課題を伴う。このトークでは以下を解説：</p>
+<ul>
+<li><strong>出発点</strong>: 外部消費者向けに設計されていない既存の内部スキーマからスタート</li>
+<li><strong>フィルタリング</strong>: Apollo Federation Contractsを使って、不安定な部分や機密性の高い部分をパブリックスキーマから除外</li>
+<li><strong>パブリックスキーマのベストプラクティス</strong>: カーソルベースページネーション、入力のoneOf活用、Result typeパターン</li>
+<li><strong>配信</strong>: Hive GatewayのSupergraph構成でスキーマを提供</li>
+<li><strong>セキュリティ</strong>: depth limitingやcomplexity analysisの導入</li>
+<li><strong>継続的な進化</strong>: GraphQL Hiveで使用状況を追跡し、deprecation判断に活用</li>
+</ul>
+<hr />
+<h2 id="_3">主要な技術的ポイント</h2>
+<h3 id="1">1. 内部スキーマと外部スキーマの分離</h3>
+<ul>
+<li>1つのスキーマから「外部に見せる部分」だけを切り出す手法</li>
+<li>Federation Contractsによるスキーマフィルタリング（Federationを使わなくても、考え方自体は参考になる）</li>
+<li>内部専用フィールドのマーキングと除外</li>
+</ul>
+<h3 id="2-api">2. パブリックAPI向けの設計パターン</h3>
+<ul>
+<li><strong>カーソルベースページネーション</strong>: 安定性と効率性のため、offset paginationではなくcursor-basedを採用</li>
+<li><strong>@oneOf入力</strong>: 入力パラメータのunion的表現（新仕様の機能）</li>
+<li><strong>Result type</strong>: 成功/失敗をunionで型安全に返す</li>
+</ul>
+<h3 id="3">3. セキュリティ対策</h3>
+<ul>
+<li><strong>Depth limiting</strong>: ネストの深いクエリによるDoS防止</li>
+<li><strong>Complexity analysis</strong>: クエリのコスト計算による負荷制御</li>
+<li>内部APIでは信頼できるクライアント前提で不要だったセキュリティ層が、パブリック化で必須になる</li>
+</ul>
+<h3 id="4-deprecation">4. 使用状況追跡とdeprecation</h3>
+<ul>
+<li>GraphQL Hiveでフィールドごとの利用頻度を監視</li>
+<li>パブリックAPIのフィールド削除は内部APIよりもはるかに慎重に行う必要がある</li>
+<li>データ駆動のdeprecation判断</li>
+</ul>
+<hr />
+<h2 id="_4">実務への関連性</h2>
+<h3 id="pq">PQとの関係</h3>
+<ul>
+<li>PQ記事で扱った「プライベートAPI（クライアントが識別可能）」と「パブリックAPI（不特定多数）」の対比がまさにこのトークのテーマ</li>
+<li>プライベートAPIではPQ（事前登録）が有効だが、パブリックAPIでは任意のクエリを許可する必要がある</li>
+<li>この2層構造の設計判断が、セキュリティ（depth/complexity制限）の要否にも直結する</li>
+</ul>
+<h3 id="_5">スキーマ分離の実践</h3>
+<ul>
+<li>以前議論した「Shopify Storefront vs Admin APIのスキーマ分離」パターンと同じ方向性</li>
+<li>ただしShopifyは完全に別スキーマだが、このトークではFederation Contractsで1つのスキーマからフィルタリングするアプローチ</li>
+<li>graphql-rubyでは、VisibilityやAuthorizationの仕組みでフィールドの公開範囲を制御する方法が対応する</li>
+</ul>
+<h3 id="api">パブリックAPI化の判断基準</h3>
+<ul>
+<li>どのフィールドを外部に公開するか</li>
+<li>命名規則の見直し（内部用の略称や暗黙知を排除）</li>
+<li>ドキュメンテーションの品質基準</li>
+</ul>
+<hr />
+<h2 id="_6">関連する他のトーク</h2>
+<ul>
+<li><strong>Rebuilding Buffer's Public API</strong> — Buffer：パブリックAPI再構築の別の事例</li>
+<li><strong>From Docs To Conversation &amp; Action</strong> — monday.com：パブリックAPIドキュメンテーションのAI対応</li>
+<li><strong>Death, Taxes, and Deprecation</strong> — Spalding：パブリックAPIでのdeprecation管理</li>
+<li><strong>Proven Schema Designs</strong> — Jeff Dolle：パブリック向けスキーマ設計のベストプラクティス</li>
+</ul>
+</section>
+<section id="07-from-docs-to-conversation" class="talk-detail">
+<h1 id="from-docs-to-conversation-action">From Docs To Conversation &amp; Action</h1>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>スピーカー</strong></td>
+<td>Daniel Hai — API Product Manager, monday.com / Dipro Bhowmik — monday.com</td>
+</tr>
+<tr>
+<td><strong>カテゴリ</strong></td>
+<td>Documentation</td>
+</tr>
+<tr>
+<td><strong>Day / 会場</strong></td>
+<td>Day 1 / IJzaal (5th Floor)</td>
+</tr>
+<tr>
+<td><strong>時間</strong></td>
+<td>約30分</td>
+</tr>
+<tr>
+<td><strong>優先度</strong></td>
+<td>★★☆</td>
+</tr>
+<tr>
+<td><strong>動画</strong></td>
+<td>GraphQL Foundation YouTube（<code>@GraphQLFoundation</code>）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_1">トークの概要</h2>
+<p>monday.comは業界最大級のパブリックGraphQL API実装の1つを運用している。このセッションでは、従来の静的なAPIドキュメンテーションを、AIツールを活用して「対話型」かつ「アクション可能」なものに進化させた取り組みを紹介している。</p>
+<hr />
+<h2 id="_2">スピーカーの背景</h2>
+<p>Daniel Haiはmonday.comのAPI Product Managerとして、大規模パブリックGraphQL実装の戦略を主導している。ソフトウェアエンジニアリングとプロダクトマネジメントの双方で10年以上の経験を持ち、APIプロダクトマネジメントのコンサルティングも行っている。</p>
+<hr />
+<h2 id="_3">主要トピック</h2>
+<h3 id="graphql-api">パブリックGraphQL APIドキュメンテーションの課題</h3>
+<ul>
+<li>GraphQL APIはIntrospectionにより自動的にスキーマドキュメントが生成されるが、それだけでは不十分</li>
+<li>「どういうユースケースで何をすべきか」「どのフィールドの組み合わせが推奨か」といったコンテキストが欠如</li>
+<li>GraphiQL/Playgroundのような対話ツールは開発者向けには良いが、ビジネスユーザーや新規開発者には敷居が高い</li>
+</ul>
+<h3 id="ai">AIによるドキュメンテーションの進化</h3>
+<ul>
+<li>静的ドキュメント → AIチャットボット経由の対話型ドキュメント</li>
+<li>ユーザーの質問に対して、適切なクエリ/ミューテーションの例を動的に生成</li>
+<li>「ドキュメントを読む」から「APIに質問する」への体験の変化</li>
+</ul>
+<h3 id="_4">対話からアクションへ</h3>
+<ul>
+<li>ドキュメンテーションの先に、実際のAPIコールを実行できる体験</li>
+<li>MCP的な思想との交差：AIエージェントがドキュメントを理解し、ユーザーの意図に基づいてAPI操作を実行</li>
+</ul>
+<hr />
+<h2 id="_5">実務への関連性</h2>
+<h3 id="api">パブリックAPI提供者として</h3>
+<ul>
+<li>パブリックGraphQL APIを外部に公開する際、IntrospectionベースのドキュメントだけでなくAI支援のドキュメンテーションが競争力になる可能性</li>
+<li>スキーマのdescriptionフィールドの充実が、AI対話型ドキュメントの品質を直接左右する</li>
+<li>ドキュメントのメンテナンスコスト vs AI生成ドキュメントのトレードオフ</li>
+</ul>
+<h3 id="mcpai">MCP/AIとの接点</h3>
+<ul>
+<li>MCPセッション（Erik Wrede）の内容とは別角度から「AIがAPIを使う」テーマに切り込んでいる</li>
+<li>MCPが「AIエージェント→API」の自動接続なら、このトークは「人間→AI→API」の対話的接続</li>
+<li>両方のアプローチは補完的</li>
+</ul>
+<h3 id="graphql-ruby">graphql-rubyでの考慮</h3>
+<ul>
+<li>graphql-rubyの<code>description</code>パラメータを各field/type/argumentに丁寧に記述する習慣がますます重要に</li>
+<li>AI向けドキュメント生成の前提として、スキーマ自体の自己記述性（self-documenting）が求められる</li>
+</ul>
+<hr />
+<h2 id="_6">関連する他のトーク</h2>
+<ul>
+<li><strong>LLMs + GraphQL + MCP</strong> — Erik Wrede &amp; Thore Koritzius：MCP視点からのAI×GraphQL</li>
+<li><strong>From Private To Public</strong> — Laurin Quast：パブリックAPI化のプロセス</li>
+<li><strong>Rebuilding Buffer's Public API</strong> — Buffer：パブリックAPI構築の事例</li>
+<li><strong>Imagining the Future of GraphQL Documentation Tooling</strong> — Jason Kuhrt：ドキュメンテーションツーリングの未来</li>
+</ul>
+</section>
+<section id="08-rebuilding-buffer-public-api" class="talk-detail">
+<h1 id="rebuilding-buffers-public-api">Rebuilding Buffer's Public API</h1>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>スピーカー</strong></td>
+<td>Amanda Marochko — Staff Product Manager, Buffer / Joe Birch — Android Engineer &amp; GDE, Buffer</td>
+</tr>
+<tr>
+<td><strong>カテゴリ</strong></td>
+<td>Case Study</td>
+</tr>
+<tr>
+<td><strong>Day / 会場</strong></td>
+<td>Day 2 / Studio (5th Floor)</td>
+</tr>
+<tr>
+<td><strong>時間</strong></td>
+<td>約30分</td>
+</tr>
+<tr>
+<td><strong>優先度</strong></td>
+<td>★★☆</td>
+</tr>
+<tr>
+<td><strong>動画</strong></td>
+<td>GraphQL Foundation YouTube（<code>@GraphQLFoundation</code>）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_1">トークの概要</h2>
+<p>ソーシャルメディア管理ツールBufferが、パブリックAPIをGraphQLで再構築した事例を紹介するセッション。Bufferはインテグレーション/チャネル連携が製品の中核であり、サードパーティ開発者向けAPIの品質がビジネスに直結する。プロダクトマネージャーとエンジニアの共同発表で、技術面とプロダクト面の両方の視点を提供している。</p>
+<hr />
+<h2 id="_2">スピーカーの背景</h2>
+<ul>
+<li><strong>Amanda Marochko</strong>: カナダ出身、現在アムステルダム在住。BufferのStaff Product Manager。以前はShopifyで国際成長（EMEA）をリード。女性テック向け非営利団体を運営</li>
+<li><strong>Joe Birch</strong>: AndroidエンジニアでGoogle Developer Expert。イギリス・ブライトン在住。BufferでGraphQL + Android開発を担当</li>
+</ul>
+<hr />
+<h2 id="_3">主要トピック（推定）</h2>
+<h3 id="graphqlapi">なぜGraphQLでパブリックAPIを再構築するか</h3>
+<ul>
+<li>既存のREST APIの限界（バージョニング、over-fetching、ドキュメンテーション）</li>
+<li>サードパーティ開発者のDX向上</li>
+<li>GraphQLの自己記述的な性質がパブリックAPIに適している理由</li>
+</ul>
+<h3 id="_4">設計上の判断</h3>
+<ul>
+<li>パブリックAPIとしてのスキーマ設計（命名規則、pagination方式、エラー表現）</li>
+<li>内部APIとパブリックAPIの責務分離</li>
+<li>認証・認可の設計</li>
+<li>レート制限の実装</li>
+</ul>
+<h3 id="_5">プロダクト観点</h3>
+<ul>
+<li>API製品としてのパブリックAPIの位置づけ</li>
+<li>開発者コミュニティとの関係構築</li>
+<li>APIの利用状況モニタリングとフィードバックループ</li>
+</ul>
+<hr />
+<h2 id="_6">実務への関連性</h2>
+<h3 id="api">パブリックAPI設計の実例</h3>
+<ul>
+<li>monday.com、GitHub、Shopifyに続くパブリックGraphQL APIの具体事例</li>
+<li>中規模のSaaS企業がパブリックGraphQL APIを採用する判断基準の参考</li>
+<li>REST→GraphQL移行のリアルな痛みと成果</li>
+</ul>
+<h3 id="_7">記事との接点</h3>
+<ul>
+<li>GraphQL適性分析で「マルチクライアント」「サードパーティ連携」を評価軸に入れた点と関連</li>
+<li>パブリックAPIの事例は、「GraphQLを選ぶべきケース」の説得力のある具体例になる</li>
+</ul>
+<hr />
+<h2 id="_8">関連する他のトーク</h2>
+<ul>
+<li><strong>From Private To Public</strong> — Laurin Quast：Hive ConsoleのパブリックAPI化（The Guild視点）</li>
+<li><strong>From Docs To Conversation &amp; Action</strong> — monday.com：パブリックAPIのドキュメンテーション進化</li>
+<li><strong>Proven Schema Designs</strong> — Jeff Dolle：スキーマ設計のベストプラクティス</li>
+</ul>
+</section>
+<section id="09-panel-apis-for-ais" class="talk-detail">
+<h1 id="panel-discussion-apis-for-ais">Panel Discussion: APIs for AIs</h1>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>パネリスト</strong></td>
+<td>Kewei Qu（Meta）, Fredrik Björk（Grafbase）, Boris Besemer（Vercel）, Michael Watson（Apollo）</td>
+</tr>
+<tr>
+<td><strong>モデレーター</strong></td>
+<td>Stephen Spalding（Netflix）</td>
+</tr>
+<tr>
+<td><strong>カテゴリ</strong></td>
+<td>AI / LLMs</td>
+</tr>
+<tr>
+<td><strong>Day / 会場</strong></td>
+<td>Day 1 / Grote Zaal (2nd Floor)</td>
+</tr>
+<tr>
+<td><strong>時間</strong></td>
+<td>30分</td>
+</tr>
+<tr>
+<td><strong>優先度</strong></td>
+<td>★★☆</td>
+</tr>
+<tr>
+<td><strong>動画</strong></td>
+<td>GraphQL Foundation YouTube（<code>@GraphQLFoundation</code>）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_1">パネルの概要</h2>
+<p>Meta、Grafbase、Vercel、Apollo、Netflixという、GraphQLエコシステムの主要プレイヤーが集まり、「AIエージェントがAPIをどう消費するか」について各社の視点で議論したパネルディスカッション。MCPの台頭を背景に、GraphQLがAI時代のAPIオーケストレーション層としてどう位置づけられるかを多角的に議論している。</p>
+<hr />
+<h2 id="_2">パネリストの背景</h2>
+<ul>
+<li><strong>Kewei Qu（Meta）</strong>: GraphQLの発祥地であるMetaからの視点。社内でのGraphQL×AI活用の最前線</li>
+<li><strong>Fredrik Björk（Grafbase）</strong>: Grafbaseはフェデレーションゲートウェイを提供。インフラ層からのAI対応</li>
+<li><strong>Boris Besemer（Vercel）</strong>: フロントエンドデプロイメントプラットフォーム。開発者体験とAIの交差点</li>
+<li><strong>Michael Watson（Apollo）</strong>: Apollo MCP Serverの開発者。GraphQL→MCP接続の実装者</li>
+<li><strong>Stephen Spalding（Netflix）</strong>: モデレーター。NetflixのAPIプラットフォーム責任者、TSC emeritus</li>
+</ul>
+<hr />
+<h2 id="_3">議論のポイント（推定）</h2>
+<h3 id="graphqlaiapi">GraphQLはAI向けAPIとして適しているか</h3>
+<ul>
+<li>型付きスキーマによる自己記述性がLLMのツール選択を助ける</li>
+<li>Introspectionが「AIが理解できるAPI仕様書」として機能する</li>
+<li>一方で、GraphQLの柔軟性（任意のクエリ構成）はAIエージェントにとってはノイズにもなりうる</li>
+</ul>
+<h3 id="mcpgraphql">MCPとGraphQLの関係</h3>
+<ul>
+<li>MCPはAPIプロトコルに非依存だが、GraphQLの構造化された型情報は高い親和性を持つ</li>
+<li>Apollo MCP ServerはGraphQLスキーマからMCPツール定義を自動生成</li>
+<li>RESTよりGraphQLの方がMCP接続コストが低い可能性</li>
+</ul>
+<h3 id="_4">各社の方向性</h3>
+<ul>
+<li>MetaはGraphQLをAIエージェントのバックエンドとして活用する方向</li>
+<li>ApolloはMCPサーバーのエコシステム構築を推進</li>
+<li>Vercelはフロントエンド開発のAI支援においてGraphQLの役割を模索</li>
+<li>Grafbaseはゲートウェイ層でのAI対応を検討</li>
+</ul>
+<hr />
+<h2 id="_5">実務への関連性</h2>
+<h3 id="_6">方向性の把握</h3>
+<ul>
+<li>具体的な実装よりも「業界がどこに向かっているか」を把握するためのセッション</li>
+<li>GraphQLがAI時代に生き残れるかの判断材料</li>
+<li>「GraphQLを選ぶ新しい理由」としてのAI/MCP対応のポテンシャル</li>
+</ul>
+<h3 id="_7">記事への活用</h3>
+<ul>
+<li>GraphQL適性分析記事の「将来性」軸の論拠として活用可能</li>
+<li>「GraphQLを採用すると将来のMCP/AI対応コストが低い」という主張のバックアップ</li>
+</ul>
+<hr />
+<h2 id="_8">関連する他のトーク</h2>
+<ul>
+<li><strong>LLMs + GraphQL + MCP</strong> — Erik Wrede &amp; Thore Koritzius：より具体的なアーキテクチャの解説</li>
+<li><strong>Schema Design Patterns: Leveraging REST APIs</strong> — Michael Watson：REST→GraphQL→MCP</li>
+<li><strong>How GraphQL is Redefining API Orchestration for the AI Era</strong> — Matt DeBergalis：キーノートでの方向性提示</li>
+</ul>
+</section>
+<section id="10-automating-deprecation-lifecycle" class="talk-detail">
+<h1 id="lightning-talk-please-migrate-away-from-field-x-to-field-y-before-z-a-story-on-automating-our-deprecation-lifecycle">Lightning Talk: "Please Migrate Away From Field X To Field Y Before Z" — A Story on Automating Our Deprecation Lifecycle</h1>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>スピーカー</strong></td>
+<td>Rick Bijkerk — Bol</td>
+</tr>
+<tr>
+<td><strong>カテゴリ</strong></td>
+<td>Schema Evolution</td>
+</tr>
+<tr>
+<td><strong>Day / 会場</strong></td>
+<td>Day 2 / IJzaal (5th Floor)</td>
+</tr>
+<tr>
+<td><strong>時間</strong></td>
+<td>10分（Lightning Talk）</td>
+</tr>
+<tr>
+<td><strong>優先度</strong></td>
+<td>★★☆</td>
+</tr>
+<tr>
+<td><strong>動画</strong></td>
+<td>GraphQL Foundation YouTube（<code>@GraphQLFoundation</code>）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_1">トークの概要</h2>
+<p>オランダのECプラットフォームBolにおける、GraphQLフィールドのdeprecationライフサイクルをHive Consoleで自動化した事例を紹介する10分のライトニングトーク。Stephen Spaldingの「Death, Taxes, and Deprecation」で語られるdeprecation哲学の、ツーリング面での具体的な実装事例。</p>
+<hr />
+<h2 id="_2">主要トピック</h2>
+<h3 id="_3">課題</h3>
+<ul>
+<li>フィールドに<code>@deprecated</code>をつけた後、実際にいつ安全に削除できるかの判断が曖昧</li>
+<li>開発チーム間で「いつまでに移行してください」の通知と追跡が手動で行われていた</li>
+<li>使用状況の可視化なしにはdeprecation判断ができない</li>
+</ul>
+<h3 id="hive-console">Hive Consoleでの自動化</h3>
+<ul>
+<li>GraphQL Hiveのスキーマレジストリと使用状況分析を連携</li>
+<li>deprecatedフィールドの利用率をダッシュボードで追跡</li>
+<li>利用率がゼロになったフィールドの削除提案を自動生成</li>
+<li>チームへの通知・リマインダーの自動化</li>
+</ul>
+<h3 id="_4">プロセス</h3>
+<ol>
+<li>フィールドに<code>@deprecated(reason: "Use fieldY instead. Removal target: 2025-06-01")</code>をマーク</li>
+<li>Hiveでフィールドの使用状況を継続監視</li>
+<li>使用しているクライアント/チームに自動通知</li>
+<li>使用率ゼロを確認後、安全に削除</li>
+</ol>
+<hr />
+<h2 id="_5">実務への関連性</h2>
+<h3 id="_6">ツーリングの参考</h3>
+<ul>
+<li>graphql-rubyプロジェクトでも同様のdeprecation追跡が必要な場合のツール選定の参考</li>
+<li>Hive Consoleだけでなく、Apollo Studioでも類似のフィールド使用率追跡が可能</li>
+<li>自前でログベースのフィールド使用率追跡を実装する場合の参考アーキテクチャ</li>
+</ul>
+<h3 id="pq">PQとの連携</h3>
+<ul>
+<li>PQマニフェストに含まれるクエリを解析すれば、どのクライアントがどのdeprecatedフィールドを使用しているかが分かる</li>
+<li>クライアントCI→PQマニフェスト登録→deprecatedフィールド検出→通知 というパイプラインが構築可能</li>
+</ul>
+<hr />
+<h2 id="_7">関連する他のトーク</h2>
+<ul>
+<li><strong>Death, Taxes, and Deprecation</strong> — Stephen Spalding：deprecation哲学と全体戦略（このトークの理論面の補完）</li>
+<li><strong>Proven Schema Designs</strong> — Jeff Dolle：前方互換設計でdeprecation負荷を軽減</li>
+</ul>
+</section>
+<section id="11-schema-design-patterns-rest" class="talk-detail">
+<h1 id="schema-design-patterns-leveraging-existing-rest-apis-for-rapid-graphql-adoption">Schema Design Patterns: Leveraging Existing REST APIs for Rapid GraphQL Adoption</h1>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>スピーカー</strong></td>
+<td>Michael Watson — Apollo GraphQL</td>
+</tr>
+<tr>
+<td><strong>カテゴリ</strong></td>
+<td>Backend（Sponsored Session）</td>
+</tr>
+<tr>
+<td><strong>Day / 会場</strong></td>
+<td>Day 1 / Grote Zaal (2nd Floor)</td>
+</tr>
+<tr>
+<td><strong>時間</strong></td>
+<td>約30分</td>
+</tr>
+<tr>
+<td><strong>優先度</strong></td>
+<td>★★☆</td>
+</tr>
+<tr>
+<td><strong>動画</strong></td>
+<td>GraphQL Foundation YouTube（<code>@GraphQLFoundation</code>）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_1">トークの概要</h2>
+<p>既存のREST APIをGraphQLスキーマに素早く取り込むための設計パターンを紹介するApolloのスポンサードセッション。MCP時代にAIエージェントからアクセス可能なインフラを構築するという文脈で語られており、Apollo Connectorsの活用を中心に解説している。</p>
+<hr />
+<h2 id="_2">スピーカーの背景</h2>
+<p>Michael WatsonはApollo GraphQLのエンジニアで、カンファレンスでは3つのセッション（この発表、APIs for AIsパネル、MCP Workshop）に登壇。REST→GraphQL変換とMCPの接続を専門領域としている。</p>
+<hr />
+<h2 id="_3">主要トピック</h2>
+<h3 id="rest-apigraphql">REST APIが既にある場合のGraphQL導入パターン</h3>
+<ul>
+<li>ゼロからGraphQLサーバーを構築するのではなく、既存RESTエンドポイントをGraphQLの背後にラップする</li>
+<li>Apollo Connectorsによる宣言的なRESTデータソース定義</li>
+<li>REST APIのレスポンスをGraphQL型にマッピングする設計パターン</li>
+</ul>
+<h3 id="mcp">MCP対応への道筋</h3>
+<ul>
+<li>REST API → GraphQLスキーマ化 → MCP Serverとして公開 というパイプライン</li>
+<li>GraphQLの型付きスキーマが、MCPのツール定義に自然にマッピングされる</li>
+<li>既存インフラをAIアクセス可能にする最短経路としてのGraphQL</li>
+</ul>
+<h3 id="_4">設計上のトレードオフ</h3>
+<ul>
+<li>RESTの構造とGraphQLスキーマの設計思想の違いにどう折り合いをつけるか</li>
+<li>over-wrappingを避けるためのスキーマ設計の工夫</li>
+<li>パフォーマンス考慮（N+1問題、DataLoader等）</li>
+</ul>
+<hr />
+<h2 id="_5">実務への関連性</h2>
+<h3 id="rest-apigraphql_1">既存REST APIのGraphQL化を検討するケース</h3>
+<ul>
+<li>すでにREST APIを運用しているサービスがGraphQL導入を検討する際の参考</li>
+<li>REST→GraphQLの移行ではなく「RESTの上にGraphQL層を追加する」アプローチ</li>
+<li>graphql-rubyでREST APIをDataSourceとして活用するパターンの参考</li>
+</ul>
+<h3 id="mcp_1">MCP対応の実践</h3>
+<ul>
+<li>「まずGraphQL化、その後MCP対応」というステップがAIエージェント対応の合理的な道筋</li>
+<li>REST直接のMCP対応よりもGraphQL経由の方が型安全性が高い</li>
+</ul>
+<hr />
+<h2 id="_6">関連する他のトーク</h2>
+<ul>
+<li><strong>LLMs + GraphQL + MCP</strong> — Erik Wrede &amp; Thore Koritzius：MCP側の詳細アーキテクチャ</li>
+<li><strong>Panel: APIs for AIs</strong> — 各社のAI×API方向性（Watson氏も参加）</li>
+<li><strong>Workshop: Apollo Router &amp; MCP</strong> — Michael Watson：実践ワークショップ</li>
+</ul>
+<hr />
+<h2 id="_7">注意点</h2>
+<p>Apolloのスポンサードセッションであるため、Apollo Connectors等の自社製品の紹介が含まれる。ただし、REST→GraphQLのパターン自体は製品非依存で適用可能な知見が含まれている。</p>
+</section>
+<section id="12-grats-implementation-first" class="talk-detail">
+<h1 id="grats-bringing-implementation-first-graphql-to-typescript">Grats: Bringing Implementation-First GraphQL to TypeScript</h1>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>スピーカー</strong></td>
+<td>Jordan Eldredge — Software Engineer, Meta</td>
+</tr>
+<tr>
+<td><strong>カテゴリ</strong></td>
+<td>Backend</td>
+</tr>
+<tr>
+<td><strong>Day / 会場</strong></td>
+<td>Day 2 / Grote Zaal (2nd Floor)</td>
+</tr>
+<tr>
+<td><strong>時間</strong></td>
+<td>約30分</td>
+</tr>
+<tr>
+<td><strong>優先度</strong></td>
+<td>★☆☆</td>
+</tr>
+<tr>
+<td><strong>動画</strong></td>
+<td>GraphQL Foundation YouTube（<code>@GraphQLFoundation</code>）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_1">トークの概要</h2>
+<p>TypeScriptでGraphQLサーバーを「実装ファースト」（Implementation-First）で構築するGratsフレームワークを紹介するセッション。従来のスキーマファースト（SDLを先に書く）やコードファースト（コード内でスキーマ定義を書く）とは異なり、TypeScriptの型情報からGraphQLスキーマを静的解析で自動生成するアプローチ。</p>
+<hr />
+<h2 id="_2">スピーカーの背景</h2>
+<p>Jordan EldredgeはMetaのソフトウェアエンジニアで、カンファレンスでは3つのセッション（キーノート「GraphQL at Meta」、「Grats」、「The Big Ideas in Relay」）に登壇。Meta社内のGraphQL基盤開発に携わっている。</p>
+<hr />
+<h2 id="_3">主要トピック</h2>
+<h3 id="_4">実装ファーストとは</h3>
+<ul>
+<li>TypeScriptの型定義とデコレータ（JSDocタグ）からGraphQLスキーマを自動生成</li>
+<li>スキーマ定義ファイル（SDL）を手動で管理する必要がない</li>
+<li>TypeScriptの型チェックがそのままGraphQLスキーマの整合性チェックになる</li>
+</ul>
+<h3 id="_5">静的解析パイプライン</h3>
+<ul>
+<li>Metaの静的解析パイプラインの設計思想を外部にも適用</li>
+<li>ビルド時にTypeScript ASTを解析してGraphQLスキーマを生成</li>
+<li>ランタイムのオーバーヘッドゼロ</li>
+</ul>
+<h3 id="_6">型安全性</h3>
+<ul>
+<li>リゾルバの戻り値の型がスキーマの型と自動的に一致する</li>
+<li>型の不整合はビルドエラーとして検出</li>
+<li>リファクタリング時の安全性向上</li>
+</ul>
+<hr />
+<h2 id="_7">実務への関連性</h2>
+<h3 id="graphql-ruby">graphql-rubyとの比較的考察</h3>
+<ul>
+<li>graphql-rubyも「Rubyクラスからスキーマを生成する」実装ファーストのアプローチ</li>
+<li>両者は「スキーマをコードの副産物として生成する」という設計哲学を共有</li>
+<li>TypeScriptの静的型検査 vs Rubyの動的型付けという違いが、スキーマの整合性保証の方法に影響</li>
+</ul>
+<h3 id="_8">設計思想として</h3>
+<ul>
+<li>「スキーマファースト vs 実装ファースト」の議論は、言語やフレームワークを問わない普遍的なテーマ</li>
+<li>graphql-rubyを使っていてTypeScriptの手法を直接適用はできないが、静的解析によるスキーマ検証の考え方は参考になる</li>
+</ul>
+<h3 id="derek-kuc">Derek Kucのクエリ等価比較トークとの関連</h3>
+<ul>
+<li>Gratsの静的解析 + Derek Kucのクエリ意味比較を組み合わせると、スキーマ変更時のクエリ互換性を自動検証できる可能性</li>
+</ul>
+<hr />
+<h2 id="_9">関連する他のトーク</h2>
+<ul>
+<li><strong>The Big Ideas in Relay</strong> — Jordan Eldredge：同じスピーカーのRelay深掘りトーク</li>
+<li><strong>Lightning Talk: Efficient Semantic Comparison of GraphQL Queries</strong> — Derek Kuc：静的解析系</li>
+<li><strong>Proven Schema Designs</strong> — Jeff Dolle：スキーマ設計のアプローチ全般</li>
+</ul>
+</section>
+<section id="13-composing-ui-with-graphql" class="talk-detail">
+<h1 id="composing-your-ui-with-graphql-building-federated-component-systems-that-scale">Composing Your UI With GraphQL: Building Federated Component Systems That Scale</h1>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>スピーカー</strong></td>
+<td>Gabriel Cura-Castro — StubHub Inc</td>
+</tr>
+<tr>
+<td><strong>カテゴリ</strong></td>
+<td>Frontend</td>
+</tr>
+<tr>
+<td><strong>Day / 会場</strong></td>
+<td>Day 1 / IJzaal (5th Floor)</td>
+</tr>
+<tr>
+<td><strong>時間</strong></td>
+<td>約30分</td>
+</tr>
+<tr>
+<td><strong>優先度</strong></td>
+<td>★☆☆</td>
+</tr>
+<tr>
+<td><strong>動画</strong></td>
+<td>GraphQL Foundation YouTube（<code>@GraphQLFoundation</code>）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_1">トークの概要</h2>
+<p>StubHubにおける、GraphQL FragmentsとFederationを組み合わせたスケーラブルなUIコンポーネントシステムの構築事例を紹介するセッション。タイトルに「Federated」とあるが、主軸はUIコンポーネントとGraphQL Fragmentsの合成パターンであり、Federation非依存の知見も多く含まれる。</p>
+<hr />
+<h2 id="_2">主要トピック</h2>
+<h3 id="fragment-driven-ui">Fragment-Driven UI合成</h3>
+<ul>
+<li>各UIコンポーネントが自身のデータ依存関係をFragment として宣言する</li>
+<li>親コンポーネントが子のFragmentをスプレッドして集約する</li>
+<li>Janette Chengのトーク（Metaのベストプラクティス）の実践適用事例</li>
+</ul>
+<h3 id="_3">スケーラビリティ</h3>
+<ul>
+<li>チーム間でコンポーネントを独立して開発・デプロイする仕組み</li>
+<li>Fragment colocationにより、あるチームのスキーマ変更が他チームに与える影響を最小化</li>
+<li>StubHubの規模での実践知見</li>
+</ul>
+<h3 id="federation">Federation との組み合わせ（参考程度）</h3>
+<ul>
+<li>複数のサブグラフからのデータをUI層でFragmentを使って合成する</li>
+<li>Federation特有の部分を除いても、Fragment設計パターンとしての学びがある</li>
+</ul>
+<hr />
+<h2 id="_4">実務への関連性</h2>
+<h3 id="fragment-colocation">Fragment colocationの実例</h3>
+<ul>
+<li>「How To Use Fragments」（Janette Cheng）がMeta内の理論なら、このトークはMeta外での実践</li>
+<li>マルチチームでのGraphQL開発におけるFragment設計のベストプラクティス</li>
+</ul>
+<h3 id="_5">マルチクライアント構成との関係</h3>
+<ul>
+<li>WebコンポーネントレベルでのFragment分割は、モバイルクライアントのFragment構成とは異なる粒度になりうる</li>
+<li>サーバーサイドはクライアントのFragment構成を意識せず、型とフィールドを公開する設計が重要</li>
+</ul>
+<hr />
+<h2 id="_6">関連する他のトーク</h2>
+<ul>
+<li><strong>How To Use Fragments</strong> — Janette Cheng（Meta）：Fragmentの理論的基盤</li>
+<li><strong>The Big Ideas in Relay</strong> — Jordan Eldredge（Meta）：Relay視点でのFragment</li>
+<li><strong>Safely Roll Out Strict Error Handling</strong> — Itamar Kestenbaum：Fragment単位のエラーハンドリング</li>
+</ul>
+</section>
+<section id="14-async-defer-even-more" class="talk-detail">
+<h1 id="async-defer-even-more">@async: Defer Even More!</h1>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>スピーカー</strong></td>
+<td>Matt Mahoney — Meta</td>
+</tr>
+<tr>
+<td><strong>カテゴリ</strong></td>
+<td>Scaling</td>
+</tr>
+<tr>
+<td><strong>Day / 会場</strong></td>
+<td>Day 1 / Studio (5th Floor)</td>
+</tr>
+<tr>
+<td><strong>時間</strong></td>
+<td>約30分</td>
+</tr>
+<tr>
+<td><strong>優先度</strong></td>
+<td>★☆☆</td>
+</tr>
+<tr>
+<td><strong>動画</strong></td>
+<td>GraphQL Foundation YouTube（<code>@GraphQLFoundation</code>）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_1">トークの概要</h2>
+<p>Metaがプロトタイプしている新しい<code>@async</code>ディレクティブを紹介するセッション。既存の<code>@defer</code>が持つ隠れたコスト（初回リクエスト時にdeferredデータの解決も開始される）を解決し、<strong>データが実際に必要になった時点で初めてリクエストする</strong>仕組みを実現するディレクティブ。</p>
+<hr />
+<h2 id="_2">主要トピック</h2>
+<h3 id="defer">@deferの限界</h3>
+<ul>
+<li><code>@defer</code>はレスポンスのストリーミングを可能にし、クリティカルなデータを先に返す</li>
+<li>しかし、deferされたデータの<strong>解決（resolution）はリクエスト受信時に開始</strong>される</li>
+<li>つまり、サーバーリソースは実際に使われるかどうかに関わらず消費される</li>
+</ul>
+<h3 id="async">@asyncの提案</h3>
+<ul>
+<li><code>@async</code>はデータが<strong>クライアントで実際に必要になった時点</strong>で解決を開始する</li>
+<li>例：画面下部のコンポーネントのデータは、ユーザーがスクロールするまで取得しない</li>
+<li>Fragment colocationと組み合わせることで、コンポーネント単位での遅延取得が自然に実現</li>
+</ul>
+<h3 id="fragment-colocation">Fragment colocationとの相乗効果</h3>
+<ul>
+<li>各コンポーネントがFragmentでデータ依存を宣言 + <code>@async</code>で遅延取得を指定</li>
+<li>コンポーネントの表示タイミングに同期したデータフェッチ</li>
+<li>不要なデータの取得を完全に排除</li>
+</ul>
+<hr />
+<h2 id="_3">実務への関連性</h2>
+<h3 id="_4">現時点では将来の話</h3>
+<ul>
+<li><code>@async</code>はまだMetaでプロトタイプ段階であり、仕様化・一般利用には時間がかかる</li>
+<li>graphql-rubyで直接使えるのは当分先</li>
+</ul>
+<h3 id="_5">設計思想としての参考</h3>
+<ul>
+<li>「データの取得タイミングをクライアントがコントロールする」という考え方は、現在のPersisted Queriesの設計にも応用できる</li>
+<li>例：1つのPQに全データを含めるのではなく、画面セクションごとにPQを分割する設計</li>
+<li>Fragment colocationが進むと、<code>@async</code>的な考え方が自然に求められるようになる</li>
+</ul>
+<h3 id="graphql-ruby">graphql-rubyへの将来的な影響</h3>
+<ul>
+<li><code>@async</code>が仕様化された場合、サーバーサイドでのストリーミング実行の仕組みが必要になる</li>
+<li>現在のgraphql-rubyは<code>@defer</code>/<code>@stream</code>のサポートが限定的であり、この方向への進化の参考</li>
+</ul>
+<hr />
+<h2 id="_6">関連する他のトーク</h2>
+<ul>
+<li><strong>How To Use Fragments</strong> — Janette Cheng：Fragment colocationが@asyncの前提</li>
+<li><strong>Lower Latency With Streaming GraphQL</strong> — Rob Richard：@defer/@streamの深掘り</li>
+<li><strong>Rethinking GraphQL Execution</strong> — Raymie Stata：実行モデルの再設計（Airbnb Viaduct）</li>
+</ul>
+</section>
+<section id="15-workshop-apollo-router-mcp" class="talk-detail">
+<h1 id="workshop-apollo-router-mcp-a-modern-agentic-development-approach">Workshop: Apollo Router &amp; MCP: A Modern Agentic Development Approach</h1>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>スピーカー</strong></td>
+<td>Michael Watson — Apollo GraphQL</td>
+</tr>
+<tr>
+<td><strong>カテゴリ</strong></td>
+<td>Workshop</td>
+</tr>
+<tr>
+<td><strong>Day / 会場</strong></td>
+<td>Day 3 / Grote Zaal (2nd Floor)</td>
+</tr>
+<tr>
+<td><strong>時間</strong></td>
+<td>90分</td>
+</tr>
+<tr>
+<td><strong>優先度</strong></td>
+<td>★☆☆</td>
+</tr>
+<tr>
+<td><strong>動画</strong></td>
+<td>GraphQL Foundation YouTube（<code>@GraphQLFoundation</code>）※ワークショップの録画公開は未確認</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_1">ワークショップの概要</h2>
+<p>Apollo RouterとModel Context Protocol (MCP) を組み合わせて、AIエージェントがGraphQL APIにアクセスするための環境をハンズオンで構築する90分のワークショップ。MCPサーバーのセットアップから、GraphQL APIとの接続、AIエージェントからの利用までの一連のフローを実践する。</p>
+<hr />
+<h2 id="_2">スピーカーの背景</h2>
+<p>Michael WatsonはApollo GraphQLのエンジニアで、カンファレンスでは3つのセッション（REST→GraphQLパターン、APIs for AIsパネル、このワークショップ）に登壇。Apollo MCP Serverの開発に関わっており、MCP × GraphQLの実装面での第一人者。</p>
+<hr />
+<h2 id="_3">ワークショップ内容（推定）</h2>
+<h3 id="1-apollo-mcp-server">1. Apollo MCP Serverのセットアップ</h3>
+<ul>
+<li>Apollo MCP Serverの概要と構成</li>
+<li>GraphQLスキーマからMCPツール定義の自動生成</li>
+<li>MCPサーバーとしてGraphQL APIを公開する手順</li>
+</ul>
+<h3 id="2-ai">2. AIエージェントからの接続</h3>
+<ul>
+<li>MCP対応のAIエージェント（Claude等）からGraphQL APIを利用するデモ</li>
+<li>エージェントがスキーマを解釈してクエリを動的に構成する様子</li>
+<li>Introspection情報がエージェントの判断にどう使われるか</li>
+</ul>
+<h3 id="3">3. 実践的な構成パターン</h3>
+<ul>
+<li>Apollo Router経由でのMCP公開</li>
+<li>セキュリティ考慮（認証、レート制限）</li>
+<li>本番環境でのMCPサーバー運用の注意点</li>
+</ul>
+<hr />
+<h2 id="_4">実務への関連性</h2>
+<h3 id="mcp">MCP対応の実践イメージ</h3>
+<ul>
+<li>「MCPとは何か」の理論は Erik Wrede のトークで把握し、このワークショップで実装イメージを掴む流れ</li>
+<li>Apollo Router特有の部分は飛ばしても、MCP × GraphQLの接続パターンの理解に役立つ</li>
+</ul>
+<h3 id="_5">注意点</h3>
+<ul>
+<li>Apollo製品（Apollo Router、Apollo MCP Server）に特化した内容のため、graphql-ruby環境にそのまま適用はできない</li>
+<li>ただし、MCPサーバーの設計パターンやスキーマ→ツール定義変換の考え方は製品非依存</li>
+<li>ワークショップの録画が公開されているかは未確認。動画がなければスライドやドキュメントで代替</li>
+</ul>
+<h3 id="graphql-rubymcp">graphql-rubyでMCP対応する場合</h3>
+<ul>
+<li>graphql-rubyのIntrospection結果をMCPのツール定義に変換する仕組みを自前で構築する必要がある</li>
+<li>あるいは、graphql-ruby APIの前段にMCPサーバーを立てる構成</li>
+</ul>
+<hr />
+<h2 id="_6">関連する他のトーク</h2>
+<ul>
+<li><strong>LLMs + GraphQL + MCP</strong> — Erik Wrede &amp; Thore Koritzius：MCP理論・アーキテクチャ</li>
+<li><strong>Panel: APIs for AIs</strong> — 方向性議論（Watson氏も参加）</li>
+<li><strong>Schema Design Patterns: Leveraging REST APIs</strong> — Michael Watson：REST→GraphQL→MCP</li>
+</ul>
+</section>
+<section id="16-performant-graphql-at-scale" class="talk-detail">
+<h1 id="performant-graphql-at-scale">Performant GraphQL at Scale</h1>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>スピーカー</strong></td>
+<td>Andreas Marek — GraphQL TSC Member / GraphQL Java 創設者 / Atlassian</td>
+</tr>
+<tr>
+<td><strong>カテゴリ</strong></td>
+<td>Scaling</td>
+</tr>
+<tr>
+<td><strong>Day / 会場</strong></td>
+<td>Day 1 / Studio (5th Floor)</td>
+</tr>
+<tr>
+<td><strong>時間</strong></td>
+<td>約30分</td>
+</tr>
+<tr>
+<td><strong>動画</strong></td>
+<td>GraphQL Foundation YouTube（<code>@GraphQLFoundation</code>）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_1">トークの概要</h2>
+<p>GraphQL Java の創設者であり GraphQL TSC メンバーでもある Andreas Marek が、Atlassian の大規模 GraphQL 運用におけるパフォーマンス最適化の実践を共有するセッション。GraphQL Java は Spring for GraphQL の基盤エンジンでもあり、月間 220 万ダウンロードを超える Java エコシステムの標準的な GraphQL 実装。Twitter/X、Netflix、Amazon、Airbnb、Atlassian など多くの企業で利用されている。</p>
+<hr />
+<h2 id="_2">スピーカーの背景</h2>
+<p>Andreas Marek は GraphQL Java を個人プロジェクトとして立ち上げ、10 年かけて業界標準に育てた人物。Atlassian では GraphQL 全般を担当しており、同カンファレンスでは別セッション「The Two GraphQLs」（Andrei Bocan との共同）や「From Hobby Project To Industry Standard: Lessons From 10 Years of GraphQL Java」（Donna Zhou との共同）にも登壇。6 年以上の分散 GraphQL 本番運用の経験を持つ。</p>
+<hr />
+<h2 id="_3">主要トピック（推定）</h2>
+<h3 id="graphql">大規模 GraphQL のパフォーマンスボトルネック</h3>
+<ul>
+<li>クエリパース・バリデーションのコスト</li>
+<li>リゾルバ実行時の N+1 問題とバッチング戦略</li>
+<li>レスポンスのシリアライズコスト</li>
+<li>メモリ使用量とGCプレッシャー</li>
+</ul>
+<h3 id="graphql-java">GraphQL Java 固有の最適化</h3>
+<ul>
+<li>DataLoader / Batch Loading の設計パターン</li>
+<li>非同期実行（CompletableFuture）の効果的な使い方</li>
+<li>クエリの複雑さ分析とコスト制限</li>
+<li>パースキャッシュ、バリデーションキャッシュ</li>
+</ul>
+<h3 id="atlassian">Atlassian 規模でのプラクティス</h3>
+<ul>
+<li>Jira、Confluence 等の大規模プロダクトでの GraphQL 運用知見</li>
+<li>パフォーマンスモニタリングとボトルネック特定の手法</li>
+<li>スケーリング戦略（水平スケール、キャッシュ層）</li>
+</ul>
+<hr />
+<h2 id="_4">実務への関連性</h2>
+<h3 id="graphql-ruby">graphql-ruby との対比</h3>
+<ul>
+<li>GraphQL Java のパフォーマンス最適化パターンの多くは、graphql-ruby にも概念的に適用可能</li>
+<li>DataLoader パターンは graphql-ruby の <code>GraphQL::Dataloader</code> に対応</li>
+<li>パースキャッシュは Persisted Queries（事前登録クエリ）で実質的にバイパス可能</li>
+<li>クエリ複雑さ分析は graphql-ruby の <code>max_complexity</code> / <code>max_depth</code> 設定に対応</li>
+</ul>
+<h3 id="_5">言語を超えた設計原則</h3>
+<ul>
+<li>Java の非同期実行モデルと Ruby のスレッドモデルの違いはあるが、バッチングの基本原則は共通</li>
+<li>「どこにキャッシュを入れるか」「何を事前計算するか」の判断フレームワークは言語非依存</li>
+<li>GraphQL 固有のパフォーマンス問題（N+1、深いネスト、大量フィールド選択）への対処は万国共通</li>
+</ul>
+<h3 id="_6">適性分析記事との接点</h3>
+<ul>
+<li>GraphQL のパフォーマンス特性は「GraphQL を選ぶべきか」の判断に直結する</li>
+<li>大規模運用でのパフォーマンスが確保できるという実証は、導入判断の後押しになる</li>
+</ul>
+<hr />
+<h2 id="_7">関連する他のトーク</h2>
+<ul>
+<li><strong>GraphQL Performance Issues at Netflix Scale</strong> — Stephen Chambers：Netflix 視点でのパフォーマンス問題（本ファイル群に含まれる）</li>
+<li><strong>Rethinking GraphQL Execution</strong> — Raymie Stata（Airbnb）：実行モデル自体の再設計</li>
+<li><strong>From Data Loaders To Batch Resolvers</strong> — Aileen Chen（Airbnb）：DataLoader の進化</li>
+</ul>
+</section>
+<section id="17-imagining-graphql-2" class="talk-detail">
+<h1 id="imagining-graphql-20-choices-in-a-hypothetical-reboot">Imagining GraphQL 2.0: Choices in a Hypothetical Reboot</h1>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>スピーカー</strong></td>
+<td>Kewei Qu &amp; Curtis Li（Meta）, Benjie Gillam（Graphile）, Martin Bonnin（Apollo）</td>
+</tr>
+<tr>
+<td><strong>カテゴリ</strong></td>
+<td>GraphQL Working Group</td>
+</tr>
+<tr>
+<td><strong>Day / 会場</strong></td>
+<td>Day 1 / Studio (5th Floor)</td>
+</tr>
+<tr>
+<td><strong>時間</strong></td>
+<td>約30分</td>
+</tr>
+<tr>
+<td><strong>動画</strong></td>
+<td>GraphQL Foundation YouTube（<code>@GraphQLFoundation</code>）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_1">トークの概要</h2>
+<p>GraphQL Technical Steering Committee (TSC) のメンバーが「もし GraphQL をゼロから設計し直すなら、どんな選択をするか？」という仮説でパネルディスカッションを行うセッション。GraphQL 10 周年を機に、言語の根本的な設計判断を振り返り、将来の進化方向を議論する。仕様の改定提案ではなく、思考実験として広い議論を展開する形式。</p>
+<hr />
+<h2 id="_2">パネリストの背景</h2>
+<ul>
+<li><strong>Kewei Qu（Meta）</strong>: GraphQL の発祥地 Meta のエンジニア。社内での大規模実践に基づく視点</li>
+<li><strong>Curtis Li（Meta）</strong>: 同じく Meta。Instagram の REST → GraphQL 移行セッションにも登壇</li>
+<li><strong>Benjie Gillam（Graphile）</strong>: GraphQL TSC メンバー。PostGraphile の作者で、仕様の多くの改善提案を主導。nullability、@oneOf 等の推進者</li>
+<li><strong>Martin Bonnin（Apollo）</strong>: Apollo Kotlin の開発者。モバイル・マルチプラットフォーム視点</li>
+</ul>
+<hr />
+<h2 id="_3">議論のトピック</h2>
+<h3 id="nullability">Nullability</h3>
+<ul>
+<li>現在の GraphQL では non-null がデフォルトではなく、nullable がデフォルト</li>
+<li>エラー伝播の仕組み上、non-null フィールドの親がエラー時に null 化される「バブリング」問題</li>
+<li>ゼロからやり直すなら、nullability のデフォルトをどうするか？</li>
+</ul>
+<h3 id="generics">Generics（ジェネリクス）</h3>
+<ul>
+<li>現在の GraphQL にはジェネリック型がない（Connection 型は都度定義）</li>
+<li>Relay Connection パターンのような共通構造を言語レベルでサポートできるか？</li>
+<li>ジェネリクスがあれば Result type パターン（<code>Result&lt;User, Error&gt;</code>）も自然に表現可能</li>
+</ul>
+<h3 id="error-handling">Error Handling</h3>
+<ul>
+<li>現在の <code>errors</code> 配列 + データ内の null という二重構造の問題</li>
+<li>エラーを型システムの一部にする（Result type）か、現在の拡張で対応するか</li>
+<li>Strict error handling の段階的導入（Itamar Kestenbaum のトーク参照）</li>
+</ul>
+<h3 id="incremental-deliverydefer-stream-async">Incremental Delivery（@defer / @stream / @async）</h3>
+<ul>
+<li>現在の仕様では @defer/@stream は長年 draft 状態</li>
+<li>@async（Matt Mahoney のトーク）のような新しいアプローチも登場</li>
+<li>ゼロからなら、ストリーミング実行をどう設計するか？</li>
+</ul>
+<h3 id="_4">その他の論点</h3>
+<ul>
+<li>Input type と Output type の統一/分離</li>
+<li>サブスクリプションの設計</li>
+<li>スキーマの名前空間（namespace）</li>
+</ul>
+<hr />
+<h2 id="_5">実務への関連性</h2>
+<h3 id="graphql">将来の GraphQL 仕様変更への備え</h3>
+<ul>
+<li>このパネルで議論された方向性は、今後数年で仕様に反映される可能性がある</li>
+<li>特に nullability の改善は graphql-ruby の <code>null: true/false</code> 設計に影響する</li>
+<li>Error handling の変化はスキーマ設計パターンに直結</li>
+</ul>
+<h3 id="_6">スキーマ設計の「先読み」</h3>
+<ul>
+<li>Generics が導入されれば、Relay Connection パターンの定義が劇的に簡素化される</li>
+<li>現在の手動的な Connection type 定義が不要になる可能性</li>
+<li>「将来の仕様変更に備えた設計」を今から意識しておくことの価値</li>
+</ul>
+<h3 id="_7">記事との接点</h3>
+<ul>
+<li>GraphQL 適性分析で「将来性」を評価軸に入れるなら、この議論の内容は重要な情報源</li>
+<li>「GraphQL は進化を続けている」という主張の具体的なエビデンス</li>
+<li>nullability や error handling の変化は、現在のスキーマ設計のベストプラクティスにも影響する</li>
+</ul>
+<hr />
+<h2 id="_8">関連する他のトーク</h2>
+<ul>
+<li><strong>Safely Roll Out Strict Error Handling</strong> — Itamar Kestenbaum：エラーハンドリングの実践面</li>
+<li><strong>Fixing GraphQL's Biggest Mistake in 512 Bytes</strong> — Benjie Gillam：nullability の具体的提案</li>
+<li><strong>@async: Defer Even More!</strong> — Matt Mahoney：Incremental Delivery の新アプローチ</li>
+<li><strong>Proven Schema Designs</strong> — Jeff Dolle：現在のベストプラクティス（2.0 で変わりうる部分の対比）</li>
+</ul>
+</section>
+<section id="18-graphql-at-meta" class="talk-detail">
+<h1 id="keynote-graphql-at-meta">Keynote: GraphQL at Meta</h1>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>スピーカー</strong></td>
+<td>Jordan Eldredge — Software Engineer, Meta</td>
+</tr>
+<tr>
+<td><strong>カテゴリ</strong></td>
+<td>Keynote Session</td>
+</tr>
+<tr>
+<td><strong>Day / 会場</strong></td>
+<td>Day 1 / Grote Zaal (2nd Floor)</td>
+</tr>
+<tr>
+<td><strong>時間</strong></td>
+<td>約15〜20分（キーノート枠）</td>
+</tr>
+<tr>
+<td><strong>動画</strong></td>
+<td><a href="https://jordaneldredge.com/graphql-at-meta/">jordaneldredge.com</a> に動画リンクあり / GraphQL Foundation YouTube</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_1">トークの概要</h2>
+<p>GraphQL の発祥地である Meta における 2025 年時点での GraphQL 利用状況を紹介するキーノート。Jordan Eldredge 自身が「カーテンの裏側を覗かせる」と表現しており、Meta の内部で GraphQL がどのように使われ、なぜ成功し続けているかを解説する。</p>
+<hr />
+<h2 id="_2">スピーカーの背景</h2>
+<p>Jordan Eldredge は Meta のソフトウェアエンジニアで、同カンファレンスでは 3 セッションに登壇（このキーノート、Grats、The Big Ideas in Relay）。Meta の Mobile GraphQL チームおよび Relay チームに所属し、GraphQL インフラの中核開発に携わっている。</p>
+<hr />
+<h2 id="_3">主要トピック（推定）</h2>
+<h3 id="meta-graphql">Meta での GraphQL の規模</h3>
+<ul>
+<li>Facebook、Instagram、WhatsApp、Threads 等の全プロダクトで GraphQL を利用</li>
+<li>数十億リクエスト/日の規模</li>
+<li>数千人の開発者が同時にスキーマに貢献</li>
+</ul>
+<h3 id="graphql-meta">GraphQL が Meta で成功し続けている理由</h3>
+<ul>
+<li>Fragment colocation による UI コンポーネントとデータ依存の 1:1 対応</li>
+<li>Relay によるクライアントサイドの最適化（自動バッチング、キャッシュ、データマスキング）</li>
+<li>静的解析パイプラインによるスキーマの品質保証</li>
+<li>コードジェネレーションによる型安全な開発体験</li>
+</ul>
+<h3 id="meta">Meta 固有のイノベーション</h3>
+<ul>
+<li>@async ディレクティブ（Matt Mahoney のトーク参照）</li>
+<li>Grats（Implementation-First GraphQL）</li>
+<li>Relay の最新機能</li>
+<li>Instagram の REST → GraphQL 移行（別セッションで詳細）</li>
+</ul>
+<h3 id="graphql">GraphQL の外部コミュニティへの貢献</h3>
+<ul>
+<li>仕様の改善提案</li>
+<li>オープンソースツールの公開</li>
+<li>カンファレンスでの知見共有</li>
+</ul>
+<hr />
+<h2 id="_4">実務への関連性</h2>
+<h3 id="_5">「最大の成功事例」からの学び</h3>
+<ul>
+<li>Meta は GraphQL の最大かつ最長の運用実績を持つ。そこでの設計判断は業界のベストプラクティスの源泉</li>
+<li>ただし Meta の規模・組織構造は一般企業とは大きく異なるため、何が転用可能で何がそうでないかの判断が重要</li>
+</ul>
+<h3 id="_6">適性分析記事との接点</h3>
+<ul>
+<li>GraphQL 適性分析でリファレンス事例として Facebook を含めている。このキーノートは最新の状況アップデート</li>
+<li>「Meta でうまくいっている理由」は、GraphQL を選ぶべきケースの条件を逆算するための材料になる</li>
+</ul>
+<h3 id="graphql-ruby">graphql-ruby との比較</h3>
+<ul>
+<li>Meta の GraphQL サーバーは Hack（PHP 系）で書かれており、graphql-ruby とは言語が異なる</li>
+<li>しかし Fragment colocation、静的解析、コードジェネレーションといったプラクティスは言語を超えて参考になる</li>
+<li>Relay の設計思想（The Big Ideas in Relay で詳細）は Apollo Client にも徐々に取り込まれている</li>
+</ul>
+<hr />
+<h2 id="_7">関連する他のトーク</h2>
+<ul>
+<li><strong>The Big Ideas in Relay</strong> — Jordan Eldredge：Relay の設計思想の深掘り（同一スピーカー）</li>
+<li><strong>Grats</strong> — Jordan Eldredge：Meta の静的解析パイプライン（同一スピーカー）</li>
+<li><strong>How To Use Fragments</strong> — Janette Cheng（Meta）：Fragment 設計のベストプラクティス</li>
+<li><strong>@async: Defer Even More!</strong> — Matt Mahoney（Meta）：Meta の新ディレクティブ</li>
+<li><strong>Instagram's REST To GraphQL Migration</strong> — Xiao Han 他（Meta）：大規模移行事例</li>
+</ul>
+</section>
+<section id="19-netflix-performance-issues" class="talk-detail">
+<h1 id="graphql-performance-issues-at-netflix-scale">GraphQL Performance Issues at Netflix Scale</h1>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>スピーカー</strong></td>
+<td>Stephen Chambers — Netflix</td>
+</tr>
+<tr>
+<td><strong>カテゴリ</strong></td>
+<td>Federation and Distributed Systems / Scaling</td>
+</tr>
+<tr>
+<td><strong>Day / 会場</strong></td>
+<td>Day 2 / Grote Zaal (2nd Floor)</td>
+</tr>
+<tr>
+<td><strong>時間</strong></td>
+<td>約30分</td>
+</tr>
+<tr>
+<td><strong>動画</strong></td>
+<td>GraphQL Foundation YouTube（<code>@GraphQLFoundation</code>）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_1">トークの概要</h2>
+<p>Netflix の大規模 GraphQL 運用で実際に直面したパフォーマンス問題を赤裸々に紹介するセッション。数億台のデバイスにサービスを提供する Netflix の API プラットフォームにおいて、GraphQL がどんなボトルネックを引き起こし、どう解消したかの実践知見を共有する。</p>
+<hr />
+<h2 id="_2">スピーカーの背景</h2>
+<p>Stephen Chambers は Netflix のエンジニア。Netflix の Edge API チームは、数百のマイクロサービスを単一の API に集約し、世界中の Netflix デバイスへサービスを提供している。同じチームの Stephen Spalding（「Death, Taxes, and Deprecation」のスピーカー / APIs for AIs パネルのモデレーター）とは同僚。</p>
+<hr />
+<h2 id="_3">主要トピック（推定）</h2>
+<h3 id="netflix">Netflix 規模での具体的なパフォーマンス問題</h3>
+<ul>
+<li>数億クライアントからのリクエスト処理</li>
+<li>レスポンスタイムの P99 最適化</li>
+<li>マイクロサービス集約時のレイテンシ累積</li>
+<li>スキーマの巨大化に伴うパース・バリデーションコスト</li>
+</ul>
+<h3 id="_4">ボトルネックの種類</h3>
+<ul>
+<li><strong>リゾルバレベル</strong>: N+1 問題、下流サービスのレイテンシ、タイムアウト</li>
+<li><strong>実行エンジンレベル</strong>: クエリプランニングのコスト、大量フィールド選択時のオーバーヘッド</li>
+<li><strong>ネットワークレベル</strong>: マイクロサービス間通信のレイテンシ、シリアライズ/デシリアライズコスト</li>
+<li><strong>クライアントレベル</strong>: レスポンスサイズとパフォーマンスの関係</li>
+</ul>
+<h3 id="_5">解決策</h3>
+<ul>
+<li>DataLoader / バッチリゾルバの活用</li>
+<li>クエリ複雑さの制限と最適化</li>
+<li>キャッシュ戦略（CDN、サーバーサイド、クライアントサイド）</li>
+<li>モニタリングとパフォーマンストレーシング（OpenTelemetry）</li>
+</ul>
+<hr />
+<h2 id="_6">実務への関連性</h2>
+<h3 id="_7">規模の違いを超えた学び</h3>
+<ul>
+<li>Netflix の規模は一般的なサービスとは桁違いだが、パフォーマンス問題の種類自体は共通</li>
+<li>「Netflix で問題になったこと」は、小規模でも潜在的に存在する問題の先行事例</li>
+<li>特に N+1 問題、レスポンスサイズ、クエリ複雑さは規模を問わず重要</li>
+</ul>
+<h3 id="graphql-ruby">graphql-ruby での実践</h3>
+<ul>
+<li>graphql-ruby の <code>GraphQL::Dataloader</code> による N+1 対策の設計指針</li>
+<li><code>max_complexity</code> / <code>max_depth</code> の適切な値の設定根拠</li>
+<li>パフォーマンスモニタリングの導入（graphql-ruby のトレーシングフック）</li>
+</ul>
+<h3 id="andreas-marek">Andreas Marek のトークとの対比</h3>
+<ul>
+<li>Atlassian（Java）と Netflix の両方の大規模事例を見ることで、言語・フレームワークを超えたパフォーマンスの原則が見えてくる</li>
+<li>Netflix は DGS（Domain Graph Service）フレームワーク（GraphQL Java ベース）を利用しており、技術スタックに共通点がある</li>
+</ul>
+<hr />
+<h2 id="_8">関連する他のトーク</h2>
+<ul>
+<li><strong>Performant GraphQL at Scale</strong> — Andreas Marek（Atlassian）：Atlassian 視点でのパフォーマンス最適化</li>
+<li><strong>Death, Taxes, and Deprecation</strong> — Stephen Spalding（Netflix）：同チームの別メンバーによるスキーマ運用</li>
+<li><strong>Rethinking GraphQL Execution</strong> — Raymie Stata（Airbnb）：実行モデル自体の再設計</li>
+<li><strong>From Data Loaders To Batch Resolvers</strong> — Aileen Chen（Airbnb）：バッチングの進化</li>
+</ul>
+</section>
+<section id="20-avoiding-monolith-trap-airbnb" class="talk-detail">
+<h1 id="avoiding-the-monolith-trap-lessons-from-airbnbs-multi-tenant-graphql-platform">Avoiding the Monolith Trap: Lessons from Airbnb's Multi-Tenant GraphQL Platform</h1>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>スピーカー</strong></td>
+<td>Adam Miskiewicz — Principal Software Engineer, Airbnb</td>
+</tr>
+<tr>
+<td><strong>カテゴリ</strong></td>
+<td>Federation and Distributed Systems</td>
+</tr>
+<tr>
+<td><strong>Day / 会場</strong></td>
+<td>Day 2 / Studio (5th Floor)</td>
+</tr>
+<tr>
+<td><strong>時間</strong></td>
+<td>約30分</td>
+</tr>
+<tr>
+<td><strong>動画</strong></td>
+<td>GraphQL Foundation YouTube（<code>@GraphQLFoundation</code>）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_1">トークの概要</h2>
+<p>Airbnb のマルチテナント GraphQL プラットフォーム「Viaduct」の設計と、大規模 GraphQL プラットフォームがモノリス化する罠をどう回避したかを解説するセッション。パフォーマンス・開発者体験・大規模運用の三つ巴のバランスをどう取ったかの実践知見を共有する。</p>
+<hr />
+<h2 id="_2">スピーカーの背景</h2>
+<p>Adam Miskiewicz は Airbnb の Principal Software Engineer で、プラットフォームアーキテクチャ（パフォーマンス、DX、大規模 GraphQL システム）を主導。Viaduct の中核アーキテクトの一人。Kotlin やデプロイ戦略にも精通しており、「複雑なアイデアをスケーラブルで開発者に優しいインフラに変える」ことを得意とする。</p>
+<hr />
+<h2 id="viaduct-raymie-stata">Viaduct フレームワーク（Raymie Stata のセッションとの関連）</h2>
+<p>Airbnb の Viaduct は、Raymie Stata の「Rethinking GraphQL Execution」セッションで技術的詳細が発表されている。Miskiewicz のセッションは、より運用・組織的な観点からの発表と思われる。</p>
+<h3 id="viaduct">Viaduct の主要概念</h3>
+<ul>
+<li><strong>Resolution フェーズと Completion フェーズの分離</strong>: データ取得と整形を明確に分ける</li>
+<li><strong>プランナーによるオーケストレーション</strong>: 実行順序を最適化</li>
+<li><strong>共有データ構造</strong>: 1000 人以上の開発者が効率的に協働できる仕組み</li>
+<li><strong>オープンソース化</strong>: カンファレンスで発表</li>
+</ul>
+<hr />
+<h2 id="_3">主要トピック（推定）</h2>
+<h3 id="_4">モノリス化の罠とは</h3>
+<ul>
+<li>GraphQL プラットフォームが成長するにつれ、単一の巨大なスキーマ・サーバーに集約されがち</li>
+<li>チーム間の依存関係が増加し、デプロイが遅くなる</li>
+<li>パフォーマンス問題が全体に波及する</li>
+</ul>
+<h3 id="airbnb">Airbnb のアプローチ</h3>
+<ul>
+<li>マルチテナント設計: 複数のサービスが同じ GraphQL プラットフォーム上で独立して動作</li>
+<li>Federation 的な考え方をモノリス内で実現（「フェデレーテッドな方法でモノリスを再構想する」）</li>
+<li>チーム境界に沿ったサービス分離</li>
+<li>デプロイの独立性確保</li>
+</ul>
+<h3 id="dx">パフォーマンスと DX のバランス</h3>
+<ul>
+<li>開発者体験を犠牲にしないパフォーマンス最適化</li>
+<li>ツーリングとガードレールによる品質保証</li>
+<li>大規模チームでのスキーマガバナンス</li>
+</ul>
+<hr />
+<h2 id="_5">実務への関連性</h2>
+<h3 id="graphql">モノリス GraphQL の成長パス</h3>
+<ul>
+<li>多くのプロジェクトは単一の GraphQL サーバー（モノリス）から始まる</li>
+<li>Airbnb の経験は「そのモノリスがどう成長し、どこで問題が出るか」の先行事例</li>
+<li>Federation を導入せずにモノリスのままスケールする選択肢の参考</li>
+</ul>
+<h3 id="graphql-ruby">graphql-ruby プロジェクトへの示唆</h3>
+<ul>
+<li>graphql-ruby の単一スキーマが大きくなった場合の組織的な対処法</li>
+<li>チーム別のスキーマ分割 vs 単一スキーマ内でのモジュール化</li>
+<li>Viaduct の Resolution/Completion 分離は、graphql-ruby のリゾルバ設計にも概念的に応用可能</li>
+</ul>
+<h3 id="_6">記事との接点</h3>
+<ul>
+<li>以前議論した「ロール別スキーマ分離（Shopify パターン）」とは別のアプローチ</li>
+<li>Airbnb は単一プラットフォーム上でのマルチテナント分離を選択</li>
+<li>「どの段階でどう分離するか」の判断基準として参考になる</li>
+</ul>
+<hr />
+<h2 id="_7">関連する他のトーク</h2>
+<ul>
+<li><strong>Rethinking GraphQL Execution</strong> — Raymie Stata（Airbnb）：Viaduct の技術的詳細</li>
+<li><strong>From Data Loaders To Batch Resolvers</strong> — Aileen Chen（Airbnb）：Airbnb のサーバーサイド最適化</li>
+<li><strong>Performant GraphQL at Scale</strong> — Andreas Marek（Atlassian）：別企業でのスケーリング</li>
+<li><strong>GraphQL Performance Issues at Netflix Scale</strong> — Stephen Chambers：Netflix のパフォーマンス問題</li>
+</ul>
+</section>
+<section id="21-big-ideas-in-relay" class="talk-detail">
+<h1 id="the-big-ideas-in-relay">The Big Ideas in Relay</h1>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>スピーカー</strong></td>
+<td>Jordan Eldredge — Software Engineer, Meta</td>
+</tr>
+<tr>
+<td><strong>カテゴリ</strong></td>
+<td>Frontend</td>
+</tr>
+<tr>
+<td><strong>Day / 会場</strong></td>
+<td>Day 2 / Grote Zaal (2nd Floor)</td>
+</tr>
+<tr>
+<td><strong>時間</strong></td>
+<td>約30分</td>
+</tr>
+<tr>
+<td><strong>動画</strong></td>
+<td>GraphQL Foundation YouTube（<code>@GraphQLFoundation</code>）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_1">トークの概要</h2>
+<p>Meta の GraphQL クライアントフレームワーク Relay の設計思想と最新機能を深掘りするセッション。Relay が解決する「スケールでの問題」と、クライアントサイド GraphQL の未来像を、Meta と Pinterest での活用事例を交えて解説する。Jordan Eldredge はこのカンファレンスで 3 セッションに登壇しており、本セッションは Meta の GraphQL エコシステム全体の中での Relay の位置づけを示す。</p>
+<hr />
+<h2 id="_2">スピーカーの背景</h2>
+<p>Jordan Eldredge は Meta のソフトウェアエンジニアで、Relay チームに所属。以前は Pinterest で Relay と GraphQL の導入を支援していた Robert Balicki（Isograph のセッションのスピーカー）も元 Relay チーム。Relay は Meta 内で Facebook、Instagram 等の大規模アプリを支える中核技術。</p>
+<hr />
+<h2 id="relay-big-ideas">Relay の「Big Ideas」</h2>
+<h3 id="1-fragment-colocation">1. Fragment Colocation</h3>
+<ul>
+<li>各 UI コンポーネントが自身のデータ依存関係を Fragment として宣言する</li>
+<li>コンポーネントとデータ要求の 1:1 対応（Janette Cheng のトークの理論的基盤）</li>
+<li>over-fetching / under-fetching の構造的な排除</li>
+</ul>
+<h3 id="2-data-masking">2. Data Masking</h3>
+<ul>
+<li>コンポーネントは自身の Fragment に含まれるデータのみアクセス可能</li>
+<li>他コンポーネントのデータには型レベルでアクセスできない</li>
+<li>依存関係の明示化と変更の安全性</li>
+<li>Apollo Client 4.0 もこの機能を追加（fragment data masking）</li>
+</ul>
+<h3 id="3-compiler-driven-optimization">3. Compiler-Driven Optimization</h3>
+<ul>
+<li>Relay Compiler がビルド時にクエリを最適化</li>
+<li>不要なフィールドの除去、Fragment の結合</li>
+<li>Persisted Queries の自動生成</li>
+</ul>
+<h3 id="4-declarative-data-fetching">4. Declarative Data Fetching</h3>
+<ul>
+<li>コンポーネントが「何のデータが必要か」を宣言し、「どう取得するか」は Relay に委譲</li>
+<li>ルーティングとの統合でページ遷移時のプリフェッチが可能</li>
+<li>エラーバウンダリとの統合</li>
+</ul>
+<h3 id="5-strict-error-handling">5. Strict Error Handling</h3>
+<ul>
+<li>Itamar Kestenbaum のトーク（strict error handling）で発表された機能を活用</li>
+<li>Fragment 単位でのエラーハンドリング</li>
+<li>Throw on Field Error 機能</li>
+</ul>
+<hr />
+<h2 id="_3">最新の展開</h2>
+<h3 id="pinterest-relay">Pinterest での Relay 採用</h3>
+<ul>
+<li>Mauricio Montalvo の「Relay Migration API at Pinterest」と連携するトーク</li>
+<li>Meta 外での大規模 Relay 採用事例</li>
+<li>移行プロセスの課題と成果</li>
+</ul>
+<h3 id="ai-relay">AI 時代における Relay の位置づけ</h3>
+<ul>
+<li>Apollo Blog のレキャップで言及されたように、Fragment colocation は「AI アシスト型コーディング環境でより効率的なワークフローをもたらしうる」</li>
+<li>コンポーネントとデータの 1:1 対応は、AI がコードを生成する際の明確な構造を提供</li>
+</ul>
+<hr />
+<h2 id="_4">実務への関連性</h2>
+<h3 id="apollo-client">Apollo Client との比較</h3>
+<ul>
+<li>Relay の設計思想の多くは Apollo Client にも取り込まれつつある（特に fragment data masking）</li>
+<li>Apollo Client を使っている場合でも、Relay の「考え方」を理解することで設計の質が上がる</li>
+<li>両者の差は「厳密さの度合い」（Relay はより制約的、Apollo はより柔軟）</li>
+</ul>
+<h3 id="graphql-ruby">graphql-ruby サーバーサイドへの影響</h3>
+<ul>
+<li>Relay 的なクライアントが主流になると、サーバーサイドには以下が求められる:</li>
+<li>Relay Connection 仕様準拠のページネーション</li>
+<li>Global Object Identification（Node interface）</li>
+<li>安定したフィールド命名と nullability 設計</li>
+<li>graphql-ruby は Relay 互換の Connection type をビルトインでサポートしている</li>
+</ul>
+<h3 id="pq">PQ 記事との接点</h3>
+<ul>
+<li>Relay Compiler は Persisted Queries を自動生成する</li>
+<li>PQ 記事で議論した「クライアント CI からサーバーにマニフェスト登録」のフローは、Relay のビルドパイプラインと同じ構造</li>
+<li>Relay を使うクライアントがある場合、PQ マニフェストの管理は Relay Compiler の出力をそのまま使えばよい</li>
+</ul>
+<hr />
+<h2 id="_5">関連する他のトーク</h2>
+<ul>
+<li><strong>How To Use Fragments</strong> — Janette Cheng（Meta）：Fragment colocation の実践</li>
+<li><strong>Safely Roll Out Strict Error Handling</strong> — Itamar Kestenbaum：Relay のエラーハンドリング機能</li>
+<li><strong>GraphQL at Meta</strong> — Jordan Eldredge：Meta 全体での GraphQL 利用（同一スピーカー）</li>
+<li><strong>Grats</strong> — Jordan Eldredge：Meta のサーバーサイド静的解析（同一スピーカー）</li>
+<li><strong>Composing Your UI With GraphQL</strong> — Gabriel Cura-Castro（StubHub）：Fragment 設計の外部実践</li>
+<li><strong>Relay Migration API at Pinterest</strong> — Mauricio Montalvo：Meta 外での Relay 採用</li>
+</ul>
+</section>
+  </main>
+</div>
+
+<button class="back-top" id="backTop" title="トップへ戻る">↑</button>
+
+<footer>
+  GraphQL Conf 2025 Talk Guide — Generated from conference recaps by The Guild, Apollo GraphQL, and the GraphQL Foundation.
+</footer>
+
+<script>
+// Back to top button
+const btn = document.getElementById('backTop');
+window.addEventListener('scroll', () => {
+  btn.classList.toggle('visible', window.scrollY > 400);
+});
+btn.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+
+// Active nav tracking
+const navLinks = document.querySelectorAll('.nav-item');
+const sections = document.querySelectorAll('.talk-detail, .guide');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navLinks.forEach(l => l.classList.remove('active'));
+      const id = e.target.id;
+      const link = document.querySelector(`.nav-item[href="#${id}"]`);
+      if (link) link.classList.add('active');
+    }
+  });
+}, { rootMargin: '-20% 0px -60% 0px' });
+sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
